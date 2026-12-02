@@ -9,7 +9,8 @@ export interface QueryResponseSettlementsRecordsItem {
     Category?: Payabli.Category | undefined;
     CreatedAt?: Payabli.CreatedAt | undefined;
     Customer?: Payabli.QueryTransactionPayorData | undefined;
-    DepositDate?: Payabli.DepositDate | undefined;
+    /** The date the transaction's funds were deposited. For a payment that was held and then released, this is the deposit date of the batch it's funded in, not its original batch. The payment's `BatchNumber` doesn't change. While a payment is held, `DepositDate` is `null`. See [Held and released payments](/guides/pay-in-batches-funding-overview#held-and-released-payments). */
+    DepositDate?: (Payabli.DepositDate | null) | undefined;
     ExpectedDepositDate?: Payabli.ExpectedDepositDate | undefined;
     externalPaypointID?: Payabli.ExternalPaypointId | undefined;
     /** Internal identifier used for processing. */

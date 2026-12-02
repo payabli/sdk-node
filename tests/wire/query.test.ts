@@ -2252,6 +2252,7 @@ describe("QueryClient", () => {
                     externalPaypointId: "GRUZYA-01",
                     parentOrgId: 100,
                     parentOrgName: "Mountain View Services",
+                    parentOrgLogo: null,
                     transactionCount: 342,
                     volumeProcessed: 28650.75,
                 },
@@ -2269,7 +2270,7 @@ describe("QueryClient", () => {
         const response = await client.query.listDevices("8cfec329267", {
             fromRecord: 0,
             limitRecord: 20,
-            sortBy: "desc(createdAt)",
+            sortBy: "desc(createdDate)",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -2418,6 +2419,7 @@ describe("QueryClient", () => {
                     externalPaypointId: "GRUZYA-01",
                     parentOrgId: 100,
                     parentOrgName: "Mountain View Services",
+                    parentOrgLogo: null,
                     transactionCount: 342,
                     volumeProcessed: 28650.75,
                 },
@@ -2435,7 +2437,7 @@ describe("QueryClient", () => {
         const response = await client.query.listDevicesOrg(900123, {
             fromRecord: 0,
             limitRecord: 20,
-            sortBy: "desc(createdAt)",
+            sortBy: "desc(createdDate)",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -2533,6 +2535,394 @@ describe("QueryClient", () => {
 
         await expect(async () => {
             return await client.query.listDevicesOrg(1);
+        }).rejects.toThrow(Payabli.ServiceUnavailableError);
+    });
+
+    test("ListDeviceOrders (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            Summary: {
+                totalRecords: 2,
+                totalAmount: 0,
+                totalNetAmount: 0,
+                totalPages: 1,
+                pageSize: 5,
+                pageidentifier: null,
+            },
+            Records: [
+                {
+                    id: 36,
+                    orderNumber: "DO-000036",
+                    status: "Placed",
+                    orderDate: "2026-10-16T15:28:48.972394+00:00",
+                    organizationId: 900123,
+                    organizationName: "Pilgrim Planner",
+                    paypointId: 3040,
+                    paypointName: "Sunshine Gutters",
+                    entryName: "8cfec329267",
+                    units: 1,
+                    deviceSummary: "1 × Ingenico DX6000",
+                    deviceSubtotal: 416,
+                    shippingTotal: 18,
+                    total: 434,
+                    currency: "USD",
+                    paymentOption: "PayNow",
+                    paymentStatus: "Pending",
+                    paidAt: null,
+                    invoiceNumber: "INV-2346",
+                    billTo: "123 Main St, Austin, TX 78701, US",
+                    shipTo: "123 Main St, Austin, TX 78701, US",
+                    trackingCarrier: null,
+                    trackingNumber: null,
+                    expectedShipAt: null,
+                    dispatchedAt: null,
+                    deliveredAt: null,
+                    createdBy: "900123",
+                    updatedBy: "900123",
+                    updatedAt: "2026-10-16T15:28:48.972394+00:00",
+                },
+                {
+                    id: 35,
+                    orderNumber: "DO-000035",
+                    status: "Placed",
+                    orderDate: "2026-10-16T15:28:47.475824+00:00",
+                    organizationId: 900123,
+                    organizationName: "Pilgrim Planner",
+                    paypointId: 3040,
+                    paypointName: "Sunshine Gutters",
+                    entryName: "8cfec329267",
+                    units: 1,
+                    deviceSummary: "1 × Ingenico DX6000",
+                    deviceSubtotal: 416,
+                    shippingTotal: 18,
+                    total: 434,
+                    currency: "USD",
+                    paymentOption: "PayNow",
+                    paymentStatus: "Pending",
+                    paidAt: null,
+                    invoiceNumber: "INV-2345",
+                    billTo: "123 Main St, Austin, TX 78701, US",
+                    shipTo: "123 Main St, Austin, TX 78701, US",
+                    trackingCarrier: null,
+                    trackingNumber: null,
+                    expectedShipAt: null,
+                    dispatchedAt: null,
+                    deliveredAt: null,
+                    createdBy: "900123",
+                    updatedBy: "900123",
+                    updatedAt: "2026-10-16T15:28:47.475824+00:00",
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/Query/deviceOrders/8cfec329267")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.query.listDeviceOrders("8cfec329267", {
+            limitRecord: 5,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("ListDeviceOrders (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/Query/deviceOrders/entry")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.query.listDeviceOrders("entry");
+        }).rejects.toThrow(Payabli.BadRequestError);
+    });
+
+    test("ListDeviceOrders (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+
+        server
+            .mockEndpoint()
+            .get("/Query/deviceOrders/entry")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.query.listDeviceOrders("entry");
+        }).rejects.toThrow(Payabli.UnauthorizedError);
+    });
+
+    test("ListDeviceOrders (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/Query/deviceOrders/entry")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.query.listDeviceOrders("entry");
+        }).rejects.toThrow(Payabli.InternalServerError);
+    });
+
+    test("ListDeviceOrders (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+
+        server
+            .mockEndpoint()
+            .get("/Query/deviceOrders/entry")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.query.listDeviceOrders("entry");
+        }).rejects.toThrow(Payabli.ServiceUnavailableError);
+    });
+
+    test("ListDeviceOrdersOrg (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            Summary: {
+                totalRecords: 2,
+                totalAmount: 0,
+                totalNetAmount: 0,
+                totalPages: 1,
+                pageSize: 5,
+                pageidentifier: null,
+            },
+            Records: [
+                {
+                    id: 36,
+                    orderNumber: "DO-000036",
+                    status: "Placed",
+                    orderDate: "2026-10-16T15:28:48.972394+00:00",
+                    organizationId: 900123,
+                    organizationName: "Pilgrim Planner",
+                    paypointId: 3040,
+                    paypointName: "Sunshine Gutters",
+                    entryName: "8cfec329267",
+                    units: 1,
+                    deviceSummary: "1 × Ingenico DX6000",
+                    deviceSubtotal: 416,
+                    shippingTotal: 18,
+                    total: 434,
+                    currency: "USD",
+                    paymentOption: "PayNow",
+                    paymentStatus: "Pending",
+                    paidAt: null,
+                    invoiceNumber: "INV-2346",
+                    billTo: "123 Main St, Austin, TX 78701, US",
+                    shipTo: "123 Main St, Austin, TX 78701, US",
+                    trackingCarrier: null,
+                    trackingNumber: null,
+                    expectedShipAt: null,
+                    dispatchedAt: null,
+                    deliveredAt: null,
+                    createdBy: "900123",
+                    updatedBy: "900123",
+                    updatedAt: "2026-10-16T15:28:48.972394+00:00",
+                },
+                {
+                    id: 35,
+                    orderNumber: "DO-000035",
+                    status: "Placed",
+                    orderDate: "2026-10-16T15:28:47.475824+00:00",
+                    organizationId: 900123,
+                    organizationName: "Pilgrim Planner",
+                    paypointId: 3040,
+                    paypointName: "Sunshine Gutters",
+                    entryName: "8cfec329267",
+                    units: 1,
+                    deviceSummary: "1 × Ingenico DX6000",
+                    deviceSubtotal: 416,
+                    shippingTotal: 18,
+                    total: 434,
+                    currency: "USD",
+                    paymentOption: "PayNow",
+                    paymentStatus: "Pending",
+                    paidAt: null,
+                    invoiceNumber: "INV-2345",
+                    billTo: "123 Main St, Austin, TX 78701, US",
+                    shipTo: "123 Main St, Austin, TX 78701, US",
+                    trackingCarrier: null,
+                    trackingNumber: null,
+                    expectedShipAt: null,
+                    dispatchedAt: null,
+                    deliveredAt: null,
+                    createdBy: "900123",
+                    updatedBy: "900123",
+                    updatedAt: "2026-10-16T15:28:47.475824+00:00",
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/Query/deviceOrders/org/900123")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.query.listDeviceOrdersOrg(900123, {
+            limitRecord: 5,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("ListDeviceOrdersOrg (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/Query/deviceOrders/org/1")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.query.listDeviceOrdersOrg(1);
+        }).rejects.toThrow(Payabli.BadRequestError);
+    });
+
+    test("ListDeviceOrdersOrg (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+
+        server
+            .mockEndpoint()
+            .get("/Query/deviceOrders/org/1")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.query.listDeviceOrdersOrg(1);
+        }).rejects.toThrow(Payabli.UnauthorizedError);
+    });
+
+    test("ListDeviceOrdersOrg (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/Query/deviceOrders/org/1")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.query.listDeviceOrdersOrg(1);
+        }).rejects.toThrow(Payabli.InternalServerError);
+    });
+
+    test("ListDeviceOrdersOrg (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+
+        server
+            .mockEndpoint()
+            .get("/Query/deviceOrders/org/1")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.query.listDeviceOrdersOrg(1);
         }).rejects.toThrow(Payabli.ServiceUnavailableError);
     });
 

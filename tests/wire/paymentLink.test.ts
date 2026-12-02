@@ -1119,6 +1119,60 @@ describe("PaymentLinkClient", () => {
             .post("/PaymentLink/push/payLinkId")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paymentLink.pushPayLinkFromId("payLinkId", {
+                channel: "email",
+            });
+        }).rejects.toThrow(Payabli.ForbiddenError);
+    });
+
+    test("pushPayLinkFromId (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { channel: "email" };
+        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+
+        server
+            .mockEndpoint()
+            .post("/PaymentLink/push/payLinkId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paymentLink.pushPayLinkFromId("payLinkId", {
+                channel: "email",
+            });
+        }).rejects.toThrow(Payabli.TooManyRequestsError);
+    });
+
+    test("pushPayLinkFromId (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { channel: "email" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/PaymentLink/push/payLinkId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(500)
             .jsonBody(rawResponseBody)
             .build();
@@ -1130,7 +1184,7 @@ describe("PaymentLinkClient", () => {
         }).rejects.toThrow(Payabli.InternalServerError);
     });
 
-    test("pushPayLinkFromId (6)", async () => {
+    test("pushPayLinkFromId (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,
@@ -1372,6 +1426,54 @@ describe("PaymentLinkClient", () => {
             .mockEndpoint()
             .get("/PaymentLink/send/payLinkId")
             .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paymentLink.sendPayLinkFromId("payLinkId");
+        }).rejects.toThrow(Payabli.ForbiddenError);
+    });
+
+    test("sendPayLinkFromId (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+
+        server
+            .mockEndpoint()
+            .get("/PaymentLink/send/payLinkId")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paymentLink.sendPayLinkFromId("payLinkId");
+        }).rejects.toThrow(Payabli.TooManyRequestsError);
+    });
+
+    test("sendPayLinkFromId (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/PaymentLink/send/payLinkId")
+            .respondWith()
             .statusCode(500)
             .jsonBody(rawResponseBody)
             .build();
@@ -1381,7 +1483,7 @@ describe("PaymentLinkClient", () => {
         }).rejects.toThrow(Payabli.InternalServerError);
     });
 
-    test("sendPayLinkFromId (5)", async () => {
+    test("sendPayLinkFromId (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,

@@ -1078,7 +1078,7 @@ export class QueryClient {
     }
 
     /**
-     * Returns a list of cloud and AXIUM devices for a single paypoint. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response.
+     * Returns a list of cloud and AXIUM devices for a single paypoint. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response. This endpoint requires the `pos_read` permission.
      *
      * @param {Payabli.Entry} entry - The entity's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
      * @param {Payabli.ListDevicesRequest} request
@@ -1095,7 +1095,7 @@ export class QueryClient {
      *     await client.query.listDevices("8cfec329267", {
      *         fromRecord: 0,
      *         limitRecord: 20,
-     *         sortBy: "desc(createdAt)"
+     *         sortBy: "desc(createdDate)"
      *     })
      */
     public listDevices(
@@ -1182,7 +1182,7 @@ export class QueryClient {
     }
 
     /**
-     * Returns a list of cloud and AXIUM devices for a single organization. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response.
+     * Returns a list of cloud and AXIUM devices for a single organization. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response. This endpoint requires the `pos_read` permission.
      *
      * @param {number} orgId - The numeric identifier for organization, assigned by Payabli.
      * @param {Payabli.ListDevicesOrgRequest} request
@@ -1199,7 +1199,7 @@ export class QueryClient {
      *     await client.query.listDevicesOrg(900123, {
      *         fromRecord: 0,
      *         limitRecord: 20,
-     *         sortBy: "desc(createdAt)"
+     *         sortBy: "desc(createdDate)"
      *     })
      */
     public listDevicesOrg(
@@ -1283,6 +1283,219 @@ export class QueryClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/Query/devices/org/{orgId}");
+    }
+
+    /**
+     * Returns a list of device orders for a single paypoint. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response.
+     *
+     * This endpoint requires the `deviceorder_read` permission.
+     *
+     * @param {Payabli.Entry} entry - The entity's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
+     * @param {Payabli.ListDeviceOrdersRequest} request
+     * @param {QueryClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Payabli.BadRequestError}
+     * @throws {@link Payabli.UnauthorizedError}
+     * @throws {@link Payabli.InternalServerError}
+     * @throws {@link Payabli.ServiceUnavailableError}
+     * @throws {@link errors.PayabliError}
+     * @throws {@link errors.PayabliTimeoutError}
+     *
+     * @example
+     *     await client.query.listDeviceOrders("8cfec329267", {
+     *         limitRecord: 5
+     *     })
+     */
+    public listDeviceOrders(
+        entry: Payabli.Entry,
+        request: Payabli.ListDeviceOrdersRequest = {},
+        requestOptions?: QueryClient.RequestOptions,
+    ): core.HttpResponsePromise<Payabli.QueryDeviceOrderResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__listDeviceOrders(entry, request, requestOptions));
+    }
+
+    private async __listDeviceOrders(
+        entry: Payabli.Entry,
+        request: Payabli.ListDeviceOrdersRequest = {},
+        requestOptions?: QueryClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Payabli.QueryDeviceOrderResponse>> {
+        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }, { APIKeyAuth: [] }] };
+        const { exportFormat, fromRecord, limitRecord, parameters, sortBy } = request;
+        const _queryParams: Record<string, unknown> = {
+            exportFormat: exportFormat != null ? exportFormat : undefined,
+            fromRecord,
+            limitRecord,
+            parameters: parameters != null ? toJson(parameters) : undefined,
+            sortBy,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
+            endpointMetadata: _metadata,
+        });
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PayabliEnvironment.Sandbox,
+                `Query/deviceOrders/${core.url.encodePathParam(entry)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            endpointMetadata: _metadata,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Payabli.QueryDeviceOrderResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.PayabliErrorBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Payabli.ServiceUnavailableError(
+                        _response.error.body as Payabli.PayabliErrorBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PayabliError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/Query/deviceOrders/{entry}");
+    }
+
+    /**
+     * Returns a list of device orders for a single organization. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response.
+     *
+     * This endpoint requires the `deviceorder_read` permission.
+     *
+     * @param {number} orgId - The numeric identifier for organization, assigned by Payabli.
+     * @param {Payabli.ListDeviceOrdersOrgRequest} request
+     * @param {QueryClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Payabli.BadRequestError}
+     * @throws {@link Payabli.UnauthorizedError}
+     * @throws {@link Payabli.InternalServerError}
+     * @throws {@link Payabli.ServiceUnavailableError}
+     * @throws {@link errors.PayabliError}
+     * @throws {@link errors.PayabliTimeoutError}
+     *
+     * @example
+     *     await client.query.listDeviceOrdersOrg(900123, {
+     *         limitRecord: 5
+     *     })
+     */
+    public listDeviceOrdersOrg(
+        orgId: number,
+        request: Payabli.ListDeviceOrdersOrgRequest = {},
+        requestOptions?: QueryClient.RequestOptions,
+    ): core.HttpResponsePromise<Payabli.QueryDeviceOrderResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__listDeviceOrdersOrg(orgId, request, requestOptions));
+    }
+
+    private async __listDeviceOrdersOrg(
+        orgId: number,
+        request: Payabli.ListDeviceOrdersOrgRequest = {},
+        requestOptions?: QueryClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Payabli.QueryDeviceOrderResponse>> {
+        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }, { APIKeyAuth: [] }] };
+        const { exportFormat, fromRecord, limitRecord, parameters, sortBy } = request;
+        const _queryParams: Record<string, unknown> = {
+            exportFormat: exportFormat != null ? exportFormat : undefined,
+            fromRecord,
+            limitRecord,
+            parameters: parameters != null ? toJson(parameters) : undefined,
+            sortBy,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
+            endpointMetadata: _metadata,
+        });
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PayabliEnvironment.Sandbox,
+                `Query/deviceOrders/org/${core.url.encodePathParam(orgId)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            endpointMetadata: _metadata,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Payabli.QueryDeviceOrderResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.PayabliErrorBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Payabli.ServiceUnavailableError(
+                        _response.error.body as Payabli.PayabliErrorBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PayabliError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/Query/deviceOrders/org/{orgId}",
+        );
     }
 
     /**

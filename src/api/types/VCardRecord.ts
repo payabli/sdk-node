@@ -11,7 +11,7 @@ export interface VCardRecord {
     cardNumber?: string | undefined;
     /** The vCard CVC number. */
     cvc?: string | undefined;
-    /** Expiration date in format YYYY-MM-DD. The minimum time to expire is 3 months, maximum is 3 years. If not provided, the default is 6 months. */
+    /** Expiration date in format YYYY-MM-DD. */
     expirationDate?: string | undefined;
     status?: string | undefined;
     /** The vCard amount. */

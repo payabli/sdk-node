@@ -82,4 +82,510 @@ describe("DeviceClient", () => {
             return await client.device.challenge("entry");
         }).rejects.toThrow(Payabli.InternalServerError);
     });
+
+    test("UpdateStatus (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { deviceStatus: 0 };
+        const rawResponseBody = {
+            responseCode: 1,
+            pageIdentifier: "",
+            roomId: 0,
+            isSuccess: true,
+            responseText: "Success",
+            responseData: { deviceId: "499585-389fj484-3jcj8hj3", deviceStatus: 0, message: "Device deactivated" },
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/Device/status/8cfec329267/499585-389fj484-3jcj8hj3")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.device.updateStatus("8cfec329267", "499585-389fj484-3jcj8hj3", {
+            deviceStatus: 0,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("UpdateStatus (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { deviceStatus: 1 };
+        const rawResponseBody = {
+            responseCode: 1,
+            pageIdentifier: "",
+            roomId: 0,
+            isSuccess: true,
+            responseText: "Success",
+            responseData: { deviceId: "499585-389fj484-3jcj8hj3", deviceStatus: 1, message: "Device activated" },
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/Device/status/8cfec329267/499585-389fj484-3jcj8hj3")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.device.updateStatus("8cfec329267", "499585-389fj484-3jcj8hj3", {
+            deviceStatus: 1,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("UpdateStatus (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { deviceStatus: 1 };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/Device/status/entry/deviceId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.updateStatus("entry", "deviceId", {
+                deviceStatus: 1,
+            });
+        }).rejects.toThrow(Payabli.BadRequestError);
+    });
+
+    test("UpdateStatus (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { deviceStatus: 1 };
+        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+
+        server
+            .mockEndpoint()
+            .patch("/Device/status/entry/deviceId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.updateStatus("entry", "deviceId", {
+                deviceStatus: 1,
+            });
+        }).rejects.toThrow(Payabli.UnauthorizedError);
+    });
+
+    test("UpdateStatus (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { deviceStatus: 1 };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/Device/status/entry/deviceId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.updateStatus("entry", "deviceId", {
+                deviceStatus: 1,
+            });
+        }).rejects.toThrow(Payabli.NotFoundError);
+    });
+
+    test("UpdateStatus (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { deviceStatus: 1 };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/Device/status/entry/deviceId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.updateStatus("entry", "deviceId", {
+                deviceStatus: 1,
+            });
+        }).rejects.toThrow(Payabli.ConflictError);
+    });
+
+    test("UpdateStatus (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { deviceStatus: 1 };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/Device/status/entry/deviceId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.updateStatus("entry", "deviceId", {
+                deviceStatus: 1,
+            });
+        }).rejects.toThrow(Payabli.InternalServerError);
+    });
+
+    test("Unregister (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            responseCode: 1,
+            pageIdentifier: "",
+            roomId: 0,
+            isSuccess: true,
+            responseText: "Success",
+            responseData: {
+                deviceId: "499585-389fj484-3jcj8hj3",
+                deviceStatus: 4,
+                correlationId: "3b7e1f52-9c4d-4a8e-b2f6-0d5c8a1e7f94",
+                message: "Unregistration requested",
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/8cfec329267/499585-389fj484-3jcj8hj3")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.device.unregister("8cfec329267", "499585-389fj484-3jcj8hj3");
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("Unregister (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/entry/deviceId")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.unregister("entry", "deviceId");
+        }).rejects.toThrow(Payabli.BadRequestError);
+    });
+
+    test("Unregister (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/entry/deviceId")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.unregister("entry", "deviceId");
+        }).rejects.toThrow(Payabli.UnauthorizedError);
+    });
+
+    test("Unregister (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/entry/deviceId")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.unregister("entry", "deviceId");
+        }).rejects.toThrow(Payabli.NotFoundError);
+    });
+
+    test("Unregister (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/entry/deviceId")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.unregister("entry", "deviceId");
+        }).rejects.toThrow(Payabli.ConflictError);
+    });
+
+    test("Unregister (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/entry/deviceId")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.unregister("entry", "deviceId");
+        }).rejects.toThrow(Payabli.InternalServerError);
+    });
+
+    test("ForceUnregister (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            responseCode: 1,
+            pageIdentifier: "",
+            roomId: 0,
+            isSuccess: true,
+            responseText: "Success",
+            responseData: { deviceId: "499585-389fj484-3jcj8hj3", deviceStatus: 5, message: "Device unregistered" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/force/8cfec329267/499585-389fj484-3jcj8hj3")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.device.forceUnregister("8cfec329267", "499585-389fj484-3jcj8hj3");
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("ForceUnregister (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/force/entry/deviceId")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.forceUnregister("entry", "deviceId");
+        }).rejects.toThrow(Payabli.BadRequestError);
+    });
+
+    test("ForceUnregister (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/force/entry/deviceId")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.forceUnregister("entry", "deviceId");
+        }).rejects.toThrow(Payabli.UnauthorizedError);
+    });
+
+    test("ForceUnregister (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/force/entry/deviceId")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.forceUnregister("entry", "deviceId");
+        }).rejects.toThrow(Payabli.NotFoundError);
+    });
+
+    test("ForceUnregister (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/force/entry/deviceId")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.forceUnregister("entry", "deviceId");
+        }).rejects.toThrow(Payabli.ConflictError);
+    });
+
+    test("ForceUnregister (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/Device/unregister/force/entry/deviceId")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.device.forceUnregister("entry", "deviceId");
+        }).rejects.toThrow(Payabli.InternalServerError);
+    });
 });

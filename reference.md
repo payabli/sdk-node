@@ -1589,9 +1589,11 @@ await client.moneyIn.captureAuth("transId", {
 <dl>
 <dd>
 
-Make a temporary microdeposit in a customer account to verify the customer's ownership and access to the target account. Reverse the microdeposit with `reverseCredit`. Payabli doesn't automatically make microdeposits when you add a bank account, you must manually make the requests.
+Make a temporary microdeposit in a customer account to verify the customer's ownership and access to the target account. Reverse the microdeposit with `reverseCredit`. Payabli doesn't automatically make microdeposits when you add a bank account, so you must make the requests yourself.
 
 This feature must be enabled by Payabli on a per-merchant basis. Contact support for help.
+
+Each merchant has an ACH credit limit, set in its ACH configuration. The limit defaults to `0`, so Payabli rejects ACH credits until the merchant's limit is set. The amount must also be within the merchant's minimum and maximum transaction amounts. ACH credits have no count limit of their own, but the general API rate limit and the account's risk rules still apply.
 </dd>
 </dl>
 </dd>
@@ -3828,6 +3830,13 @@ await client.invoice.listInvoicesOrg(900123, {
 <dd>
 
 Sends an invoice from an entrypoint via email.
+
+Requires a token with the `invoices_update` permission. A token
+without it gets `403 Forbidden` with an empty response body.
+
+An invoice can be sent up to 5 times in 24 hours, counted from the
+first send. Only sends that go out count toward the limit. Further
+sends return `429 Too Many Requests` until the 24-hour window ends.
 </dd>
 </dl>
 </dd>
@@ -4403,6 +4412,16 @@ await client.paymentLink.getPayLinkFromId("2325-XXXXXXX-90b1-4598-b6c7-44cdcbf49
 <dd>
 
 Send a payment link to the specified email addresses or phone numbers.
+
+Requires a token with the `paymentlink_create` or
+`vendorpaymentlink_create` permission. A token without either one,
+including a public token or a payment link temporary token, gets
+`403 Forbidden` with an empty response body.
+
+A payment link can be sent up to 5 times in 24 hours, counted from
+the first send. Sends through the send and push endpoints share this
+limit, and only sends that go out count toward it. Further sends
+return `429 Too Many Requests` until the 24-hour window ends.
 </dd>
 </dl>
 </dd>
@@ -4547,6 +4566,16 @@ await client.paymentLink.refreshPayLinkFromId("2325-XXXXXXX-90b1-4598-b6c7-44cdc
 <dd>
 
 Sends a payment link to the specified email addresses.
+
+Requires a token with the `paymentlink_create` or
+`vendorpaymentlink_create` permission. A token without either one,
+including a public token or a payment link temporary token, gets
+`403 Forbidden` with an empty response body.
+
+A payment link can be sent up to 5 times in 24 hours, counted from
+the first send. Sends through the send and push endpoints share this
+limit, and only sends that go out count toward it. Further sends
+return `429 Too Many Requests` until the 24-hour window ends.
 </dd>
 </dl>
 </dd>
@@ -7558,7 +7587,7 @@ await client.query.listCustomersOrg(900123, {
 <dl>
 <dd>
 
-Returns a list of cloud and AXIUM devices for a single paypoint. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response.
+Returns a list of cloud and AXIUM devices for a single paypoint. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response. This endpoint requires the `pos_read` permission.
 </dd>
 </dl>
 </dd>
@@ -7576,7 +7605,7 @@ Returns a list of cloud and AXIUM devices for a single paypoint. Use filters to 
 await client.query.listDevices("8cfec329267", {
     fromRecord: 0,
     limitRecord: 20,
-    sortBy: "desc(createdAt)"
+    sortBy: "desc(createdDate)"
 });
 
 ```
@@ -7633,7 +7662,7 @@ await client.query.listDevices("8cfec329267", {
 <dl>
 <dd>
 
-Returns a list of cloud and AXIUM devices for a single organization. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response.
+Returns a list of cloud and AXIUM devices for a single organization. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response. This endpoint requires the `pos_read` permission.
 </dd>
 </dl>
 </dd>
@@ -7651,7 +7680,7 @@ Returns a list of cloud and AXIUM devices for a single organization. Use filters
 await client.query.listDevicesOrg(900123, {
     fromRecord: 0,
     limitRecord: 20,
-    sortBy: "desc(createdAt)"
+    sortBy: "desc(createdDate)"
 });
 
 ```
@@ -7677,6 +7706,156 @@ await client.query.listDevicesOrg(900123, {
 <dd>
 
 **request:** `Payabli.ListDevicesOrgRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `QueryClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.query.<a href="/src/api/resources/query/client/Client.ts">listDeviceOrders</a>(entry, { ...params }) -> Payabli.QueryDeviceOrderResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a list of device orders for a single paypoint. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response.
+
+This endpoint requires the `deviceorder_read` permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.query.listDeviceOrders("8cfec329267", {
+    limitRecord: 5
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**entry:** `Payabli.Entry` — The entity's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Payabli.ListDeviceOrdersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `QueryClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.query.<a href="/src/api/resources/query/client/Client.ts">listDeviceOrdersOrg</a>(orgId, { ...params }) -> Payabli.QueryDeviceOrderResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a list of device orders for a single organization. Use filters to limit results. Include the `exportFormat` query parameter to return the results as a file instead of a JSON response.
+
+This endpoint requires the `deviceorder_read` permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.query.listDeviceOrdersOrg(900123, {
+    limitRecord: 5
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orgId:** `number` — The numeric identifier for organization, assigned by Payabli.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Payabli.ListDeviceOrdersOrgRequest` 
     
 </dd>
 </dl>
@@ -10461,6 +10640,275 @@ await client.device.challenge("8cfec329267");
 </dl>
 </details>
 
+<details><summary><code>client.device.<a href="/src/api/resources/device/client/Client.ts">updateStatus</a>(entry, deviceId, { ...params }) -> Payabli.DeviceLifecycleResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deactivates or activates a semi-integrated or standalone device that
+Payabli manages, such as an AXIUM device. Set `deviceStatus` to `0` to
+deactivate the device, or to `1` to activate it again.
+
+A deactivated device keeps its registration and history, but it refuses
+new sales and authorizations with error `E7070`. You can deactivate a
+device that's `Active` or `Pending`, and activate a device that's
+`Inactive`. Any other change returns `409`.
+
+To remove a device from its paypoint for good, unregister it instead.
+See [Manage AXIUM devices](/guides/pay-in-developer-devices-axium-manage).
+
+Requires one of the `device_operation`, `device_update`, or
+`pos_create` permissions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.device.updateStatus("8cfec329267", "499585-389fj484-3jcj8hj3", {
+    deviceStatus: 0
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**entry:** `string` — The paypoint's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**deviceId:** `string` — The device's ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Payabli.DeviceStatusRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DeviceClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.device.<a href="/src/api/resources/device/client/Client.ts">unregister</a>(entry, deviceId) -> Payabli.DeviceLifecycleResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts unregistering a semi-integrated or standalone device that
+Payabli manages, such as an AXIUM device. You can unregister a device
+that's `Active` or `Inactive`.
+
+Payabli sends the unregister command to the device and moves it to
+`Unregistering` (`4`). The device can't take payments from this point.
+When the device next connects and confirms, it moves to `Unregistered`
+(`5`). If the device will never connect again, for example because it's
+lost, use
+[Force unregister a device](/developers/api-reference/device/force-unregister-device)
+to move it to `Unregistered`.
+
+You can't undo an unregistration. To use the device again, register it
+with a new activation code. Payabli adds it as a new device with a new
+`deviceId`.
+
+Sending this request for a device that's already `Unregistering` or
+`Unregistered` changes nothing and returns `200` with the device's
+current status.
+
+Requires one of the `device_delete` or `pos_delete` permissions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.device.unregister("8cfec329267", "499585-389fj484-3jcj8hj3");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**entry:** `string` — The paypoint's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**deviceId:** `string` — The device's ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DeviceClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.device.<a href="/src/api/resources/device/client/Client.ts">forceUnregister</a>(entry, deviceId) -> Payabli.DeviceLifecycleResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Finishes unregistering a device that's stuck in `Unregistering` (`4`)
+without waiting for the device to confirm. Use it only for a device you
+no longer have, for example because it's lost. The device moves to
+`Unregistered` (`5`), and its credentials are revoked right away. The
+device can't be activated again, the same as after a normal
+unregistration. To use it again, register it with a new activation
+code. If you still have the device, keep it connected so it can confirm
+the unregistration instead.
+
+Start the unregistration with
+[Unregister a device](/developers/api-reference/device/unregister-device)
+first. A device in any other status returns `409`.
+
+Requires one of the `device_delete` or `pos_delete` permissions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.device.forceUnregister("8cfec329267", "499585-389fj484-3jcj8hj3");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**entry:** `string` — The paypoint's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**deviceId:** `string` — The device's ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DeviceClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## TapToPay
 <details><summary><code>client.taptopay.<a href="/src/api/resources/taptopay/client/Client.ts">activationChallenge</a>({ ...params }) -> Payabli.TapToPayActivationChallengeResponse</code></summary>
 <dl>
@@ -10529,6 +10977,529 @@ await client.taptopay.activationChallenge({
 <dd>
 
 **requestOptions:** `TaptopayClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## DeviceOrder
+<details><summary><code>client.deviceOrder.<a href="/src/api/resources/deviceOrder/client/Client.ts">getDeviceOrderingEnabled</a>(entry) -> Payabli.DeviceOrderEnabledResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Checks whether device ordering is enabled for an organization or
+paypoint. Call this first, and hide device ordering from your users
+when `enabled` is `false`.
+
+This endpoint always returns `200`. If you aren't authorized for the
+entry, it returns `false`, so you can't use it to check whether an
+entry exists.
+
+This endpoint requires one of the `deviceorder_read` or `pos_read` permissions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.deviceOrder.getDeviceOrderingEnabled("8cfec329267");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**entry:** `Payabli.Entry` — The entity's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DeviceOrderClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.deviceOrder.<a href="/src/api/resources/deviceOrder/client/Client.ts">getDeviceOrderCatalog</a>() -> Payabli.DeviceOrderCatalogResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the devices you can order, the available payment options, the
+shipping carriers Payabli uses, and the URL of the terms the buyer must
+accept before you submit an order.
+
+This endpoint requires the `deviceorder_read` permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.deviceOrder.getDeviceOrderCatalog();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `DeviceOrderClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.deviceOrder.<a href="/src/api/resources/deviceOrder/client/Client.ts">getDeviceOrderRecipients</a>() -> Payabli.DeviceOrderRecipientsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the organizations and paypoints you can order devices for.
+Partners see their own organizations and everything beneath them.
+
+This endpoint requires the `deviceorder_read` permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.deviceOrder.getDeviceOrderRecipients();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `DeviceOrderClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.deviceOrder.<a href="/src/api/resources/deviceOrder/client/Client.ts">submitDeviceOrder</a>({ ...params }) -> Payabli.DeviceOrderResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Places a device order. Payabli prices every line from the device
+catalog, so the request carries no amounts and no card data.
+
+After you place the order, its `payment.paymentStatus` is `Pending`.
+Collect the card with the embedded component and pay for the order
+with `POST /DeviceOrder/{orderNumber}/pay`.
+
+This endpoint requires an `Idempotency-Key` header. If you send the
+same key again, Payabli returns the original order instead of creating
+a new one.
+
+This endpoint requires the `deviceorder_create` permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.deviceOrder.submitDeviceOrder({
+    "Idempotency-Key": "a3f1c9e2-order-2026-10-16",
+    entryName: "8cfec329267",
+    lines: [{
+            deviceProfileId: 67,
+            quantity: 1
+        }],
+    billTo: {
+        line1: "123 Main St",
+        city: "Austin",
+        state: "TX",
+        zip: "78701",
+        country: "US"
+    },
+    shipTo: {
+        line1: "123 Main St",
+        city: "Austin",
+        state: "TX",
+        zip: "78701",
+        country: "US"
+    },
+    contactName: "Jordan Smith",
+    contactEmail: "jordan.smith@example.com",
+    contactPhone: "5555550100",
+    paymentOption: "PayNow",
+    termsAccepted: true,
+    payInline: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Payabli.SubmitDeviceOrderRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DeviceOrderClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.deviceOrder.<a href="/src/api/resources/deviceOrder/client/Client.ts">getDeviceOrder</a>(orderNumber) -> Payabli.DeviceOrderResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a device order, including its lines, payment details,
+shipment tracking, and history.
+
+Every order response includes `allowedNextStates`, the statuses you can
+move the order to from its current status. Use it to decide what to
+show your users, instead of building the order lifecycle into your code.
+
+This endpoint requires the `deviceorder_read` permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.deviceOrder.getDeviceOrder("DO-000035");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderNumber:** `string` — The order number.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DeviceOrderClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.deviceOrder.<a href="/src/api/resources/deviceOrder/client/Client.ts">payDeviceOrder</a>(orderNumber, { ...params }) -> Payabli.DeviceOrderResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Pays a `PayNow` order by card. First, load the embedded component with
+your own public token and `temporaryToken: true` to collect the card.
+Then send the temporary token ID it returns as `storedMethodId`. This
+endpoint accepts cards only.
+
+A temporary token can be used only once, even when the card is
+declined. If the card is declined, this endpoint returns `402` and the
+order isn't affected. Tokenize the card again and call this endpoint
+with the new ID. Don't place the order again.
+
+This endpoint requires the `deviceorder_create` permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.deviceOrder.payDeviceOrder("DO-000035", {
+    storedMethodId: "5084e643-a817-438c-adce-aed156326aae-854468"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderNumber:** `string` — The order number.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Payabli.PayDeviceOrderRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DeviceOrderClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.deviceOrder.<a href="/src/api/resources/deviceOrder/client/Client.ts">cancelDeviceOrder</a>(orderNumber, { ...params }) -> Payabli.DeviceOrderResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancels a device order that's still `Placed`, meaning it isn't paid
+yet. For any other status, this endpoint returns `409`.
+
+To cancel an order that's already paid, contact Payabli. Payabli
+reverses the charge before it cancels a paid order. If Payabli can't
+reverse the charge, the order stays `Paid`.
+
+This endpoint requires the `deviceorder_update` permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.deviceOrder.cancelDeviceOrder("DO-000036", {
+    reason: "Ordered the wrong device"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderNumber:** `string` — The order number.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Payabli.CancelDeviceOrderRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DeviceOrderClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -12792,6 +13763,7 @@ Provide at least one of `firstName` or `lastName`. Each result has a
 `matchScore` showing how closely it matches, and an external identity
 vendor can enrich the results. Each result's `dateOfBirth` is masked.
 To get the full value, use the unmasked search.
+Requires the `people_read` permission.
 </dd>
 </dl>
 </dd>
@@ -12863,6 +13835,10 @@ Searches for people by identity attributes during boarding, and returns
 each result's `dateOfBirth` unmasked. The query parameters, request
 body, and other response fields match the standard people search.
 Provide at least one of `firstName` or `lastName`.
+Requires the `people_read_sensitive` permission. The standard search
+requires `people_read`, which isn't enough for this endpoint. A caller
+without `people_read_sensitive` gets `403 Forbidden` with an empty
+response body.
 </dd>
 </dl>
 </dd>

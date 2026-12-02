@@ -4,6 +4,7 @@ import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClie
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
 import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
+import { mergeAdditionalBodyParameters } from "../../../../core/requestBody.js";
 import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -16,7 +17,7 @@ export declare namespace DeviceClient {
 }
 
 /**
- * The Device service handles activation of AXIUM semi-integrated card-present devices. Generate a one-time verification code that an operator enters on a device's terminal to register it to a paypoint, then send transactions to the activated device through the MoneyIn service. For Tap to Pay device activation, see the TapToPay service.
+ * The Device service handles activation of AXIUM semi-integrated card-present devices. Generate a one-time verification code that an operator enters on a device's terminal to register it to a paypoint, then send transactions to the activated device through the MoneyIn service. Deactivate, activate, and unregister semi-integrated and standalone devices that Payabli manages. For Tap to Pay device activation, see the TapToPay service.
  */
 export class DeviceClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<DeviceClient.Options>;
@@ -110,5 +111,343 @@ export class DeviceClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/Device/challenge/{entry}");
+    }
+
+    /**
+     * Deactivates or activates a semi-integrated or standalone device that
+     * Payabli manages, such as an AXIUM device. Set `deviceStatus` to `0` to
+     * deactivate the device, or to `1` to activate it again.
+     *
+     * A deactivated device keeps its registration and history, but it refuses
+     * new sales and authorizations with error `E7070`. You can deactivate a
+     * device that's `Active` or `Pending`, and activate a device that's
+     * `Inactive`. Any other change returns `409`.
+     *
+     * To remove a device from its paypoint for good, unregister it instead.
+     * See [Manage AXIUM devices](/guides/pay-in-developer-devices-axium-manage).
+     *
+     * Requires one of the `device_operation`, `device_update`, or
+     * `pos_create` permissions.
+     *
+     * @param {string} entry - The paypoint's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
+     * @param {string} deviceId - The device's ID.
+     * @param {Payabli.DeviceStatusRequest} request
+     * @param {DeviceClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Payabli.BadRequestError}
+     * @throws {@link Payabli.UnauthorizedError}
+     * @throws {@link Payabli.NotFoundError}
+     * @throws {@link Payabli.ConflictError}
+     * @throws {@link Payabli.InternalServerError}
+     * @throws {@link errors.PayabliError}
+     * @throws {@link errors.PayabliTimeoutError}
+     *
+     * @example
+     *     await client.device.updateStatus("8cfec329267", "499585-389fj484-3jcj8hj3", {
+     *         deviceStatus: 0
+     *     })
+     *
+     * @example
+     *     await client.device.updateStatus("8cfec329267", "499585-389fj484-3jcj8hj3", {
+     *         deviceStatus: 1
+     *     })
+     */
+    public updateStatus(
+        entry: string,
+        deviceId: string,
+        request: Payabli.DeviceStatusRequest,
+        requestOptions?: DeviceClient.RequestOptions,
+    ): core.HttpResponsePromise<Payabli.DeviceLifecycleResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__updateStatus(entry, deviceId, request, requestOptions));
+    }
+
+    private async __updateStatus(
+        entry: string,
+        deviceId: string,
+        request: Payabli.DeviceStatusRequest,
+        requestOptions?: DeviceClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Payabli.DeviceLifecycleResponse>> {
+        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }, { APIKeyAuth: [] }] };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
+            endpointMetadata: _metadata,
+        });
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PayabliEnvironment.Sandbox,
+                `Device/status/${core.url.encodePathParam(entry)}/${core.url.encodePathParam(deviceId)}`,
+            ),
+            method: "PATCH",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            endpointMetadata: _metadata,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Payabli.DeviceLifecycleResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.PayabliErrorBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Payabli.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.PayabliError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PATCH",
+            "/Device/status/{entry}/{deviceId}",
+        );
+    }
+
+    /**
+     * Starts unregistering a semi-integrated or standalone device that
+     * Payabli manages, such as an AXIUM device. You can unregister a device
+     * that's `Active` or `Inactive`.
+     *
+     * Payabli sends the unregister command to the device and moves it to
+     * `Unregistering` (`4`). The device can't take payments from this point.
+     * When the device next connects and confirms, it moves to `Unregistered`
+     * (`5`). If the device will never connect again, for example because it's
+     * lost, use
+     * [Force unregister a device](/developers/api-reference/device/force-unregister-device)
+     * to move it to `Unregistered`.
+     *
+     * You can't undo an unregistration. To use the device again, register it
+     * with a new activation code. Payabli adds it as a new device with a new
+     * `deviceId`.
+     *
+     * Sending this request for a device that's already `Unregistering` or
+     * `Unregistered` changes nothing and returns `200` with the device's
+     * current status.
+     *
+     * Requires one of the `device_delete` or `pos_delete` permissions.
+     *
+     * @param {string} entry - The paypoint's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
+     * @param {string} deviceId - The device's ID.
+     * @param {DeviceClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Payabli.BadRequestError}
+     * @throws {@link Payabli.UnauthorizedError}
+     * @throws {@link Payabli.NotFoundError}
+     * @throws {@link Payabli.ConflictError}
+     * @throws {@link Payabli.InternalServerError}
+     * @throws {@link errors.PayabliError}
+     * @throws {@link errors.PayabliTimeoutError}
+     *
+     * @example
+     *     await client.device.unregister("8cfec329267", "499585-389fj484-3jcj8hj3")
+     */
+    public unregister(
+        entry: string,
+        deviceId: string,
+        requestOptions?: DeviceClient.RequestOptions,
+    ): core.HttpResponsePromise<Payabli.DeviceLifecycleResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__unregister(entry, deviceId, requestOptions));
+    }
+
+    private async __unregister(
+        entry: string,
+        deviceId: string,
+        requestOptions?: DeviceClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Payabli.DeviceLifecycleResponse>> {
+        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }, { APIKeyAuth: [] }] };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
+            endpointMetadata: _metadata,
+        });
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PayabliEnvironment.Sandbox,
+                `Device/unregister/${core.url.encodePathParam(entry)}/${core.url.encodePathParam(deviceId)}`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            endpointMetadata: _metadata,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Payabli.DeviceLifecycleResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.PayabliErrorBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Payabli.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.PayabliError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/Device/unregister/{entry}/{deviceId}",
+        );
+    }
+
+    /**
+     * Finishes unregistering a device that's stuck in `Unregistering` (`4`)
+     * without waiting for the device to confirm. Use it only for a device you
+     * no longer have, for example because it's lost. The device moves to
+     * `Unregistered` (`5`), and its credentials are revoked right away. The
+     * device can't be activated again, the same as after a normal
+     * unregistration. To use it again, register it with a new activation
+     * code. If you still have the device, keep it connected so it can confirm
+     * the unregistration instead.
+     *
+     * Start the unregistration with
+     * [Unregister a device](/developers/api-reference/device/unregister-device)
+     * first. A device in any other status returns `409`.
+     *
+     * Requires one of the `device_delete` or `pos_delete` permissions.
+     *
+     * @param {string} entry - The paypoint's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
+     * @param {string} deviceId - The device's ID.
+     * @param {DeviceClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Payabli.BadRequestError}
+     * @throws {@link Payabli.UnauthorizedError}
+     * @throws {@link Payabli.NotFoundError}
+     * @throws {@link Payabli.ConflictError}
+     * @throws {@link Payabli.InternalServerError}
+     * @throws {@link errors.PayabliError}
+     * @throws {@link errors.PayabliTimeoutError}
+     *
+     * @example
+     *     await client.device.forceUnregister("8cfec329267", "499585-389fj484-3jcj8hj3")
+     */
+    public forceUnregister(
+        entry: string,
+        deviceId: string,
+        requestOptions?: DeviceClient.RequestOptions,
+    ): core.HttpResponsePromise<Payabli.DeviceLifecycleResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__forceUnregister(entry, deviceId, requestOptions));
+    }
+
+    private async __forceUnregister(
+        entry: string,
+        deviceId: string,
+        requestOptions?: DeviceClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Payabli.DeviceLifecycleResponse>> {
+        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }, { APIKeyAuth: [] }] };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
+            endpointMetadata: _metadata,
+        });
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PayabliEnvironment.Sandbox,
+                `Device/unregister/force/${core.url.encodePathParam(entry)}/${core.url.encodePathParam(deviceId)}`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            endpointMetadata: _metadata,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Payabli.DeviceLifecycleResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.PayabliErrorBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Payabli.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.PayabliError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/Device/unregister/force/{entry}/{deviceId}",
+        );
     }
 }

@@ -345,9 +345,11 @@ export class MoneyInClient {
     }
 
     /**
-     * Make a temporary microdeposit in a customer account to verify the customer's ownership and access to the target account. Reverse the microdeposit with `reverseCredit`. Payabli doesn't automatically make microdeposits when you add a bank account, you must manually make the requests.
+     * Make a temporary microdeposit in a customer account to verify the customer's ownership and access to the target account. Reverse the microdeposit with `reverseCredit`. Payabli doesn't automatically make microdeposits when you add a bank account, so you must make the requests yourself.
      *
      * This feature must be enabled by Payabli on a per-merchant basis. Contact support for help.
+     *
+     * Each merchant has an ACH credit limit, set in its ACH configuration. The limit defaults to `0`, so Payabli rejects ACH credits until the merchant's limit is set. The amount must also be within the merchant's minimum and maximum transaction amounts. ACH credits have no count limit of their own, but the general API rate limit and the account's risk rules still apply.
      *
      * @param {Payabli.RequestCredit} request
      * @param {MoneyInClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1605,10 +1607,7 @@ export class MoneyInClient {
                         _response.rawResponse,
                     );
                 case 402:
-                    throw new Payabli.PaymentRequiredError(
-                        _response.error.body as Payabli.V2DeclinedTransactionResponseWrapper,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -1723,10 +1722,7 @@ export class MoneyInClient {
                         _response.rawResponse,
                     );
                 case 402:
-                    throw new Payabli.PaymentRequiredError(
-                        _response.error.body as Payabli.V2DeclinedTransactionResponseWrapper,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -1827,10 +1823,7 @@ export class MoneyInClient {
                         _response.rawResponse,
                     );
                 case 402:
-                    throw new Payabli.PaymentRequiredError(
-                        _response.error.body as Payabli.V2DeclinedTransactionResponseWrapper,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -1949,10 +1942,7 @@ export class MoneyInClient {
                         _response.rawResponse,
                     );
                 case 402:
-                    throw new Payabli.PaymentRequiredError(
-                        _response.error.body as Payabli.V2DeclinedTransactionResponseWrapper,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -2071,10 +2061,7 @@ export class MoneyInClient {
                         _response.rawResponse,
                     );
                 case 402:
-                    throw new Payabli.PaymentRequiredError(
-                        _response.error.body as Payabli.V2DeclinedTransactionResponseWrapper,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -2161,10 +2148,7 @@ export class MoneyInClient {
                         _response.rawResponse,
                     );
                 case 402:
-                    throw new Payabli.PaymentRequiredError(
-                        _response.error.body as Payabli.V2DeclinedTransactionResponseWrapper,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:

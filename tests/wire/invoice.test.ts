@@ -1460,6 +1460,42 @@ describe("InvoiceClient", () => {
 
         const rawResponseBody = { key: "value" };
 
+        server.mockEndpoint().get("/Invoice/send/1").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.invoice.sendInvoice(1);
+        }).rejects.toThrow(Payabli.ForbiddenError);
+    });
+
+    test("SendInvoice (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+
+        server.mockEndpoint().get("/Invoice/send/1").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.invoice.sendInvoice(1);
+        }).rejects.toThrow(Payabli.TooManyRequestsError);
+    });
+
+    test("SendInvoice (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
         server.mockEndpoint().get("/Invoice/send/1").respondWith().statusCode(500).jsonBody(rawResponseBody).build();
 
         await expect(async () => {
@@ -1467,7 +1503,7 @@ describe("InvoiceClient", () => {
         }).rejects.toThrow(Payabli.InternalServerError);
     });
 
-    test("SendInvoice (5)", async () => {
+    test("SendInvoice (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,

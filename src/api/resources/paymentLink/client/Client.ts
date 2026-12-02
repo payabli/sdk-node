@@ -651,12 +651,24 @@ export class PaymentLinkClient {
     /**
      * Send a payment link to the specified email addresses or phone numbers.
      *
+     * Requires a token with the `paymentlink_create` or
+     * `vendorpaymentlink_create` permission. A token without either one,
+     * including a public token or a payment link temporary token, gets
+     * `403 Forbidden` with an empty response body.
+     *
+     * A payment link can be sent up to 5 times in 24 hours, counted from
+     * the first send. Sends through the send and push endpoints share this
+     * limit, and only sends that go out count toward it. Further sends
+     * return `429 Too Many Requests` until the 24-hour window ends.
+     *
      * @param {string} payLinkId - ID for the payment link.
      * @param {Payabli.PushPayLinkRequest} request
      * @param {PaymentLinkClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Payabli.BadRequestError}
      * @throws {@link Payabli.UnauthorizedError}
+     * @throws {@link Payabli.ForbiddenError}
+     * @throws {@link Payabli.TooManyRequestsError}
      * @throws {@link Payabli.InternalServerError}
      * @throws {@link Payabli.ServiceUnavailableError}
      * @throws {@link errors.PayabliError}
@@ -729,6 +741,13 @@ export class PaymentLinkClient {
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.PayabliErrorBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Payabli.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new Payabli.TooManyRequestsError(
                         _response.error.body as Payabli.PayabliErrorBody,
                         _response.rawResponse,
                     );
@@ -865,12 +884,24 @@ export class PaymentLinkClient {
      *
      * Sends a payment link to the specified email addresses.
      *
+     * Requires a token with the `paymentlink_create` or
+     * `vendorpaymentlink_create` permission. A token without either one,
+     * including a public token or a payment link temporary token, gets
+     * `403 Forbidden` with an empty response body.
+     *
+     * A payment link can be sent up to 5 times in 24 hours, counted from
+     * the first send. Sends through the send and push endpoints share this
+     * limit, and only sends that go out count toward it. Further sends
+     * return `429 Too Many Requests` until the 24-hour window ends.
+     *
      * @param {string} payLinkId - ID for the payment link.
      * @param {Payabli.SendPayLinkFromIdRequest} request
      * @param {PaymentLinkClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Payabli.BadRequestError}
      * @throws {@link Payabli.UnauthorizedError}
+     * @throws {@link Payabli.ForbiddenError}
+     * @throws {@link Payabli.TooManyRequestsError}
      * @throws {@link Payabli.InternalServerError}
      * @throws {@link Payabli.ServiceUnavailableError}
      * @throws {@link errors.PayabliError}
@@ -942,6 +973,13 @@ export class PaymentLinkClient {
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.PayabliErrorBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Payabli.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new Payabli.TooManyRequestsError(
                         _response.error.body as Payabli.PayabliErrorBody,
                         _response.rawResponse,
                     );

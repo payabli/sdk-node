@@ -12,6 +12,7 @@ import { CheckCaptureClient } from "./api/resources/checkCapture/client/Client.j
 import { CloudClient } from "./api/resources/cloud/client/Client.js";
 import { CustomerClient } from "./api/resources/customer/client/Client.js";
 import { DeviceClient } from "./api/resources/device/client/Client.js";
+import { DeviceOrderClient } from "./api/resources/deviceOrder/client/Client.js";
 import { ExportClient } from "./api/resources/export/client/Client.js";
 import { FundingClient } from "./api/resources/funding/client/Client.js";
 import { GhostCardClient } from "./api/resources/ghostCard/client/Client.js";
@@ -74,6 +75,7 @@ export class PayabliClient {
     protected _notificationlogs: NotificationlogsClient | undefined;
     protected _device: DeviceClient | undefined;
     protected _taptopay: TaptopayClient | undefined;
+    protected _deviceOrder: DeviceOrderClient | undefined;
     protected _cloud: CloudClient | undefined;
     protected _lineItem: LineItemClient | undefined;
     protected _businesses: BusinessesClient | undefined;
@@ -175,6 +177,10 @@ export class PayabliClient {
 
     public get taptopay(): TaptopayClient {
         return (this._taptopay ??= new TaptopayClient(this._options));
+    }
+
+    public get deviceOrder(): DeviceOrderClient {
+        return (this._deviceOrder ??= new DeviceOrderClient(this._options));
     }
 
     public get cloud(): CloudClient {
