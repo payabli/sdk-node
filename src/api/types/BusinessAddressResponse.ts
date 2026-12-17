@@ -3,31 +3,29 @@
 import type * as Payabli from "../index.js";
 
 /**
- * A business address, returned by the address endpoints.
+ * An address as Payabli returns it.
  */
 export interface BusinessAddressResponse {
-    /** Hypermedia links for the business address resource. */
-    _links: Payabli.BusinessAddressLinks;
-    /** The reference of the business-to-address link, used to read and manage the address. Valid only under its own business. */
-    businessAddressReference: string;
+    /** The reference of the business's address. `null` on a location's own address. */
+    businessAddressReference?: (string | null) | undefined;
     /** The address role. */
-    type: Payabli.AddressType;
+    type?: Payabli.AddressType | undefined;
     /** The physical use of the address. */
-    location: Payabli.BusinessAddressLocation;
+    location?: (Payabli.BusinessAddressLocation | null) | undefined;
     /** The first line of the street address. */
-    addressLine1: string;
+    addressLine1?: (string | null) | undefined;
     /** The second line of the street address. */
-    addressLine2: string | null;
+    addressLine2?: (string | null) | undefined;
     /** The city or locality. */
-    cityLocality: string;
+    cityLocality?: (string | null) | undefined;
     /** The state or province. */
-    stateProvince: string;
+    stateProvince?: (string | null) | undefined;
     /** The postal or ZIP code. */
-    postalCode: string;
+    postalCode?: (string | null) | undefined;
     /** The two-character ISO country code. */
-    country: string;
+    country?: (string | null) | undefined;
     /** The floor, if applicable. */
-    floor: string | null;
+    floor?: (string | null) | undefined;
     /** The suite or apartment number, if applicable. */
-    suiteApartNumber: string | null;
+    suiteApartNumber?: (string | null) | undefined;
 }

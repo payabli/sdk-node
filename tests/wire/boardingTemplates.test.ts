@@ -188,7 +188,7 @@ describe("BoardingTemplatesClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/v2/templates").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -397,7 +397,7 @@ describe("BoardingTemplatesClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/v2/templates/uuid").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -471,7 +471,7 @@ describe("BoardingTemplatesClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -723,7 +723,7 @@ describe("BoardingTemplatesClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

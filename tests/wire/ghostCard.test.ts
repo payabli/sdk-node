@@ -135,7 +135,7 @@ describe("GhostCardClient", () => {
             dailyAmountLimit: 1.1,
             transactionAmountLimit: 1,
         };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -317,7 +317,7 @@ describe("GhostCardClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -388,8 +388,104 @@ describe("GhostCardClient", () => {
             apiKeyAuth: { apiKey: "test" },
             environment: server.baseUrl,
         });
+        const rawRequestBody = { cardToken: "gc_abc123def456", status: "Inactive" };
+        const rawResponseBody = {
+            responseText: "Success",
+            isSuccess: true,
+            responseData: {
+                authCode: null,
+                referenceId: "gc_abc123def456",
+                resultCode: 1,
+                resultText: "Card updated successfully",
+                avsResponseText: null,
+                cvvResponseText: null,
+                customerId: null,
+                vendorId: null,
+                methodReferenceId: null,
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/MoneyOutCard/card/8cfec329267")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ghostCard.updateCard("8cfec329267", {
+            cardToken: "gc_abc123def456",
+            status: "Inactive",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("UpdateCard (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { cardToken: "gc_abc123def456", status: "Active" };
+        const rawResponseBody = {
+            responseText: "Success",
+            isSuccess: true,
+            responseData: {
+                authCode: null,
+                referenceId: "gc_abc123def456",
+                resultCode: 1,
+                resultText: "Card updated successfully",
+                avsResponseText: null,
+                cvvResponseText: null,
+                customerId: null,
+                vendorId: null,
+                methodReferenceId: null,
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/MoneyOutCard/card/8cfec329267")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.ghostCard.updateCard("8cfec329267", {
+            cardToken: "gc_abc123def456",
+            status: "Active",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("UpdateCard (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { cardToken: "gc_abc123def456", status: "Cancelled" };
-        const rawResponseBody = { isSuccess: true, responseText: "Success" };
+        const rawResponseBody = {
+            responseText: "Success",
+            isSuccess: true,
+            responseData: {
+                authCode: null,
+                referenceId: "gc_abc123def456",
+                resultCode: 1,
+                resultText: "Card updated successfully",
+                avsResponseText: null,
+                cvvResponseText: null,
+                customerId: null,
+                vendorId: null,
+                methodReferenceId: null,
+            },
+        };
 
         server
             .mockEndpoint()
@@ -407,7 +503,7 @@ describe("GhostCardClient", () => {
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("UpdateCard (2)", async () => {
+    test("UpdateCard (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,
@@ -434,7 +530,7 @@ describe("GhostCardClient", () => {
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("UpdateCard (3)", async () => {
+    test("UpdateCard (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,
@@ -461,7 +557,7 @@ describe("GhostCardClient", () => {
         }).rejects.toThrow(Payabli.BadRequestError);
     });
 
-    test("UpdateCard (4)", async () => {
+    test("UpdateCard (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,
@@ -470,7 +566,7 @@ describe("GhostCardClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { cardToken: "cardToken" };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -488,7 +584,7 @@ describe("GhostCardClient", () => {
         }).rejects.toThrow(Payabli.UnauthorizedError);
     });
 
-    test("UpdateCard (5)", async () => {
+    test("UpdateCard (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,
@@ -515,7 +611,7 @@ describe("GhostCardClient", () => {
         }).rejects.toThrow(Payabli.InternalServerError);
     });
 
-    test("UpdateCard (6)", async () => {
+    test("UpdateCard (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,

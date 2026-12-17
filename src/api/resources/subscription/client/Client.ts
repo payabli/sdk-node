@@ -27,7 +27,7 @@ export class SubscriptionClient {
     }
 
     /**
-     * Retrieves a single subscription's details.
+     * Retrieves a single subscription's details. With a public API token or a temporary token, personal fields return `null`. See [API tokens](/developers/api-tokens#personal-data-and-public-or-temporary-tokens).
      *
      * @param {number} subId - The subscription ID.
      * @param {SubscriptionClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -88,10 +88,7 @@ export class SubscriptionClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -114,10 +111,13 @@ export class SubscriptionClient {
     /**
      * Updates a subscription's details.
      *
+     * Any update that doesn't send `setPause: true` resumes a paused subscription. When you resume a subscription without `scheduleDetails` and its `NextDate` is today or earlier, Payabli moves `NextDate` forward by whole cycles until it's after today (UTC), and doesn't charge the skipped cycles. See [Resume a subscription](/guides/pay-in-developer-subscriptions-manage#resume-a-subscription) for details.
+     *
      * @param {number} subId - The subscription ID.
      * @param {Payabli.RequestUpdateSchedule} request
      * @param {SubscriptionClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Payabli.BadRequestError}
      * @throws {@link errors.PayabliError}
      * @throws {@link errors.PayabliTimeoutError}
      *
@@ -207,11 +207,16 @@ export class SubscriptionClient {
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.PayabliError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.PayabliError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/Subscription/{subId}");
@@ -279,10 +284,7 @@ export class SubscriptionClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -475,10 +477,7 @@ export class SubscriptionClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:

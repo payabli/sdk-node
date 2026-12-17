@@ -183,11 +183,19 @@ export class MoneyOutClient {
         requestOptions?: MoneyOutClient.RequestOptions,
     ): Promise<core.WithRawResponse<Payabli.AuthCapturePayoutResponse>> {
         const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }, { APIKeyAuth: [] }] };
-        const { allowDuplicatedBills, doNotCreateBills, sameDayACH: sameDayAch, idempotencyKey, ..._body } = request;
+        const {
+            allowDuplicatedBills,
+            doNotCreateBills,
+            sameDayACH: sameDayAch,
+            updateVendorPaymentMethod,
+            idempotencyKey,
+            ..._body
+        } = request;
         const _queryParams: Record<string, unknown> = {
             allowDuplicatedBills,
             doNotCreateBills,
             sameDayACH: sameDayAch,
+            updateVendorPaymentMethod,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
             endpointMetadata: _metadata,
@@ -231,10 +239,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Payabli.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -321,10 +326,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -408,10 +410,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -498,10 +497,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -602,10 +598,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -703,10 +696,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new Payabli.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
@@ -844,10 +834,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new Payabli.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
@@ -933,10 +920,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -1018,10 +1002,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -1115,10 +1096,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -1210,10 +1188,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -1311,10 +1286,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -1350,7 +1322,7 @@ export class MoneyOutClient {
      *
      * | Value | Status | Description |
      * |-------|--------|-------------|
-     * | `0` | Cancelled/Voided | Cancels the check transaction. Reverts associated bills to their previous state (Approved or Active), creates "Cancelled" events, and sends a `payout_transaction_voidedcancelled` notification if the notification is enabled. |
+     * | `0` | Cancelled/Voided | Cancels the check transaction. Reverts associated bills to their previous state (Approved or Active), creates a "Cancelled" event, or a "Cancelled - stop payment" event when Payabli places a stop payment on the check, and sends a `payout_transaction_voidedcancelled` notification if the notification is enabled. |
      * | `5` | Paid | Marks the check transaction as paid. Updates associated bills to "Paid" status, creates "Paid" events, and sends a `payout_transaction_paid` notification if the notification is enabled. |
      *
      * @param {string} transId - The Payabli transaction ID for the check payment.
@@ -1423,10 +1395,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -1523,10 +1492,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Payabli.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -1556,7 +1522,7 @@ export class MoneyOutClient {
     /**
      * Reissues a payout transaction with a new payment method. This creates a new transaction linked to the original and marks the original transaction as reissued.
      *
-     * The original transaction must be in **Processing** or **Processed** status. An ACH payout with a **Returned** status can also be reissued. The payment method in the request body is used directly. The endpoint doesn't fall back to vendor-managed payment methods.
+     * Whether the original transaction can be reissued depends on its payment method: an ACH payout only after it's **Returned**, a check only when **Processed**, and a virtual card only when **Processing** or **Processed** and the vendor hasn't used the card. Wire and RTP payouts can't be reissued. Check that the payout's `allowedActions` includes `reissue` before calling this endpoint. The payment method in the request body is used directly. The endpoint doesn't fall back to vendor-managed payment methods.
      *
      * The new transaction goes through the standard authorize-and-capture flow automatically. Both the original and new transactions are linked through their event histories for audit purposes.
      *
@@ -1661,10 +1627,7 @@ export class MoneyOutClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Payabli.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 500:

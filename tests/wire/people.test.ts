@@ -60,7 +60,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/v2/people").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -374,7 +374,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { firstName: "x", lastName: "x" };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -492,7 +492,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -624,7 +624,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -761,7 +761,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -919,7 +919,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { key: "value" };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1092,7 +1092,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { key: "value" };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

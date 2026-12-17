@@ -36,6 +36,7 @@ import { PaypointClient } from "./api/resources/paypoint/client/Client.js";
 import { PaypointsClient } from "./api/resources/paypoints/client/Client.js";
 import { PeopleClient } from "./api/resources/people/client/Client.js";
 import { QueryClient } from "./api/resources/query/client/Client.js";
+import { SessionClient } from "./api/resources/session/client/Client.js";
 import { StatisticClient } from "./api/resources/statistic/client/Client.js";
 import { SubscriptionClient } from "./api/resources/subscription/client/Client.js";
 import { TaptopayClient } from "./api/resources/taptopay/client/Client.js";
@@ -62,6 +63,7 @@ export class PayabliClient {
     protected _checkCapture: CheckCaptureClient | undefined;
     protected _moneyIn: MoneyInClient | undefined;
     protected _token: TokenClient | undefined;
+    protected _session: SessionClient | undefined;
     protected _subscription: SubscriptionClient | undefined;
     protected _invoice: InvoiceClient | undefined;
     protected _paymentLink: PaymentLinkClient | undefined;
@@ -125,6 +127,10 @@ export class PayabliClient {
 
     public get token(): TokenClient {
         return (this._token ??= new TokenClient(this._options));
+    }
+
+    public get session(): SessionClient {
+        return (this._session ??= new SessionClient(this._options));
     }
 
     public get subscription(): SubscriptionClient {

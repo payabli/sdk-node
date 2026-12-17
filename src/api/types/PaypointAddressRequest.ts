@@ -3,25 +3,27 @@
 import type * as Payabli from "../index.js";
 
 /**
- * An address sent when creating a business. `country` is required.
+ * One of a location's own addresses. Each address must be complete:
+ * `type`, `addressLine1`, `cityLocality`, `stateProvince`, `postalCode`,
+ * and `country` are required.
  */
-export interface BusinessAddressCreate {
-    /** The two-character ISO country code. */
-    country: string;
-    /** The address role. */
-    type?: Payabli.AddressType | undefined;
-    /** The physical use of the address. Defaults to `other`. */
+export interface PaypointAddressRequest {
+    /** The address role. A location can have at most one address of each type. */
+    type: Payabli.PaypointAddressType;
+    /** The physical use of the address. */
     location?: Payabli.BusinessAddressLocation | undefined;
     /** The first line of the street address. */
-    addressLine1?: string | undefined;
+    addressLine1: string;
     /** The second line of the street address. */
     addressLine2?: string | undefined;
     /** The city or locality. */
-    cityLocality?: string | undefined;
+    cityLocality: string;
     /** The state or province. */
-    stateProvince?: string | undefined;
+    stateProvince: string;
     /** The postal or ZIP code. */
-    postalCode?: string | undefined;
+    postalCode: string;
+    /** The two-character ISO country code, such as `US`. */
+    country: string;
     /** The floor, if applicable. */
     floor?: string | undefined;
     /** The suite or apartment number, if applicable. */

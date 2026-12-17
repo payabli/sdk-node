@@ -128,7 +128,7 @@ describe("PaypointsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/v2/paypoints").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -226,6 +226,17 @@ describe("PaypointsClient", () => {
             paypointType: "merchant",
             doingBusinessAs: "Rose Gardens Downtown",
             timezone: "America/New_York",
+            addresses: [
+                {
+                    type: "physical",
+                    location: "retail",
+                    addressLine1: "88 Greenwich St",
+                    cityLocality: "New York",
+                    stateProvince: "NY",
+                    postalCode: "10006",
+                    country: "US",
+                },
+            ],
         };
         const rawResponseBody = {
             success: true,
@@ -259,6 +270,17 @@ describe("PaypointsClient", () => {
             paypointType: "merchant",
             doingBusinessAs: "Rose Gardens Downtown",
             timezone: "America/New_York",
+            addresses: [
+                {
+                    type: "physical",
+                    location: "retail",
+                    addressLine1: "88 Greenwich St",
+                    cityLocality: "New York",
+                    stateProvince: "NY",
+                    postalCode: "10006",
+                    country: "US",
+                },
+            ],
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -378,7 +400,7 @@ describe("PaypointsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { businessReference: "businessReference", doingBusinessAs: "doingBusinessAs" };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -481,7 +503,7 @@ describe("PaypointsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -613,7 +635,7 @@ describe("PaypointsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -676,6 +698,743 @@ describe("PaypointsClient", () => {
 
         await expect(async () => {
             return await client.paypoints.updatePaypoint("paypointReference");
+        }).rejects.toThrow(Payabli.InternalServerError);
+    });
+
+    test("GetPaypointAddresses (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            success: true,
+            message: "Addresses retrieved successfully",
+            traceId: "0HNP8M3LB1GJU:0000009A",
+            data: {
+                addresses: [
+                    {
+                        paypointAddressReference: "01a0b2c4-5d6e-7f80-9a1b-2c3d4e5f6a7b",
+                        type: "physical",
+                        location: "retail",
+                        addressLine1: "88 Greenwich St",
+                        cityLocality: "New York",
+                        stateProvince: "NY",
+                        postalCode: "10006",
+                        country: "US",
+                    },
+                ],
+                locationAddress: {
+                    type: "physical",
+                    location: "retail",
+                    addressLine1: "88 Greenwich St",
+                    cityLocality: "New York",
+                    stateProvince: "NY",
+                    postalCode: "10006",
+                    country: "US",
+                },
+                locationSource: "paypoint",
+                _links: {
+                    self: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses",
+                    paypoint: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3",
+                },
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.paypoints.getPaypointAddresses("019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3");
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("GetPaypointAddresses (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v2/paypoints/paypointReference/addresses")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.getPaypointAddresses("paypointReference");
+        }).rejects.toThrow(Payabli.BadRequestError);
+    });
+
+    test("GetPaypointAddresses (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v2/paypoints/paypointReference/addresses")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.getPaypointAddresses("paypointReference");
+        }).rejects.toThrow(Payabli.UnauthorizedError);
+    });
+
+    test("GetPaypointAddresses (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v2/paypoints/paypointReference/addresses")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.getPaypointAddresses("paypointReference");
+        }).rejects.toThrow(Payabli.NotFoundError);
+    });
+
+    test("GetPaypointAddresses (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v2/paypoints/paypointReference/addresses")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.getPaypointAddresses("paypointReference");
+        }).rejects.toThrow(Payabli.InternalServerError);
+    });
+
+    test("ReplacePaypointAddresses (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            addresses: [
+                {
+                    type: "physical",
+                    location: "retail",
+                    addressLine1: "88 Greenwich St",
+                    cityLocality: "New York",
+                    stateProvince: "NY",
+                    postalCode: "10006",
+                    country: "US",
+                },
+                {
+                    type: "mailing",
+                    addressLine1: "PO Box 1234",
+                    cityLocality: "New York",
+                    stateProvince: "NY",
+                    postalCode: "10008",
+                    country: "US",
+                },
+            ],
+        };
+        const rawResponseBody = {
+            success: true,
+            message: "Addresses replaced successfully",
+            traceId: "0HNP8M3LB1GJU:0000009B",
+            data: {
+                addresses: [
+                    {
+                        paypointAddressReference: "01a0b2c4-5d6e-7f80-9a1b-2c3d4e5f6a7b",
+                        type: "physical",
+                        location: "retail",
+                        addressLine1: "88 Greenwich St",
+                        cityLocality: "New York",
+                        stateProvince: "NY",
+                        postalCode: "10006",
+                        country: "US",
+                    },
+                    {
+                        paypointAddressReference: "01a0b2c4-5d70-7a12-8b3c-4d5e6f708192",
+                        type: "mailing",
+                        addressLine1: "PO Box 1234",
+                        cityLocality: "New York",
+                        stateProvince: "NY",
+                        postalCode: "10008",
+                        country: "US",
+                    },
+                ],
+                locationAddress: {
+                    type: "physical",
+                    location: "retail",
+                    addressLine1: "88 Greenwich St",
+                    cityLocality: "New York",
+                    stateProvince: "NY",
+                    postalCode: "10006",
+                    country: "US",
+                },
+                locationSource: "paypoint",
+                _links: {
+                    self: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses",
+                    paypoint: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3",
+                },
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .put("/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.paypoints.replacePaypointAddresses("019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3", {
+            addresses: [
+                {
+                    type: "physical",
+                    location: "retail",
+                    addressLine1: "88 Greenwich St",
+                    cityLocality: "New York",
+                    stateProvince: "NY",
+                    postalCode: "10006",
+                    country: "US",
+                },
+                {
+                    type: "mailing",
+                    addressLine1: "PO Box 1234",
+                    cityLocality: "New York",
+                    stateProvince: "NY",
+                    postalCode: "10008",
+                    country: "US",
+                },
+            ],
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("ReplacePaypointAddresses (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            addresses: [
+                {
+                    type: "physical",
+                    addressLine1: "addressLine1",
+                    cityLocality: "cityLocality",
+                    stateProvince: "stateProvince",
+                    postalCode: "postalCode",
+                    country: "country",
+                },
+                {
+                    type: "physical",
+                    addressLine1: "addressLine1",
+                    cityLocality: "cityLocality",
+                    stateProvince: "stateProvince",
+                    postalCode: "postalCode",
+                    country: "country",
+                },
+            ],
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/v2/paypoints/paypointReference/addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.replacePaypointAddresses("paypointReference", {
+                addresses: [
+                    {
+                        type: "physical",
+                        addressLine1: "addressLine1",
+                        cityLocality: "cityLocality",
+                        stateProvince: "stateProvince",
+                        postalCode: "postalCode",
+                        country: "country",
+                    },
+                    {
+                        type: "physical",
+                        addressLine1: "addressLine1",
+                        cityLocality: "cityLocality",
+                        stateProvince: "stateProvince",
+                        postalCode: "postalCode",
+                        country: "country",
+                    },
+                ],
+            });
+        }).rejects.toThrow(Payabli.BadRequestError);
+    });
+
+    test("ReplacePaypointAddresses (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            addresses: [
+                {
+                    type: "physical",
+                    addressLine1: "addressLine1",
+                    cityLocality: "cityLocality",
+                    stateProvince: "stateProvince",
+                    postalCode: "postalCode",
+                    country: "country",
+                },
+                {
+                    type: "physical",
+                    addressLine1: "addressLine1",
+                    cityLocality: "cityLocality",
+                    stateProvince: "stateProvince",
+                    postalCode: "postalCode",
+                    country: "country",
+                },
+            ],
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/v2/paypoints/paypointReference/addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.replacePaypointAddresses("paypointReference", {
+                addresses: [
+                    {
+                        type: "physical",
+                        addressLine1: "addressLine1",
+                        cityLocality: "cityLocality",
+                        stateProvince: "stateProvince",
+                        postalCode: "postalCode",
+                        country: "country",
+                    },
+                    {
+                        type: "physical",
+                        addressLine1: "addressLine1",
+                        cityLocality: "cityLocality",
+                        stateProvince: "stateProvince",
+                        postalCode: "postalCode",
+                        country: "country",
+                    },
+                ],
+            });
+        }).rejects.toThrow(Payabli.UnauthorizedError);
+    });
+
+    test("ReplacePaypointAddresses (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            addresses: [
+                {
+                    type: "physical",
+                    addressLine1: "addressLine1",
+                    cityLocality: "cityLocality",
+                    stateProvince: "stateProvince",
+                    postalCode: "postalCode",
+                    country: "country",
+                },
+                {
+                    type: "physical",
+                    addressLine1: "addressLine1",
+                    cityLocality: "cityLocality",
+                    stateProvince: "stateProvince",
+                    postalCode: "postalCode",
+                    country: "country",
+                },
+            ],
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/v2/paypoints/paypointReference/addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.replacePaypointAddresses("paypointReference", {
+                addresses: [
+                    {
+                        type: "physical",
+                        addressLine1: "addressLine1",
+                        cityLocality: "cityLocality",
+                        stateProvince: "stateProvince",
+                        postalCode: "postalCode",
+                        country: "country",
+                    },
+                    {
+                        type: "physical",
+                        addressLine1: "addressLine1",
+                        cityLocality: "cityLocality",
+                        stateProvince: "stateProvince",
+                        postalCode: "postalCode",
+                        country: "country",
+                    },
+                ],
+            });
+        }).rejects.toThrow(Payabli.NotFoundError);
+    });
+
+    test("ReplacePaypointAddresses (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            addresses: [
+                {
+                    type: "physical",
+                    addressLine1: "addressLine1",
+                    cityLocality: "cityLocality",
+                    stateProvince: "stateProvince",
+                    postalCode: "postalCode",
+                    country: "country",
+                },
+                {
+                    type: "physical",
+                    addressLine1: "addressLine1",
+                    cityLocality: "cityLocality",
+                    stateProvince: "stateProvince",
+                    postalCode: "postalCode",
+                    country: "country",
+                },
+            ],
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/v2/paypoints/paypointReference/addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.replacePaypointAddresses("paypointReference", {
+                addresses: [
+                    {
+                        type: "physical",
+                        addressLine1: "addressLine1",
+                        cityLocality: "cityLocality",
+                        stateProvince: "stateProvince",
+                        postalCode: "postalCode",
+                        country: "country",
+                    },
+                    {
+                        type: "physical",
+                        addressLine1: "addressLine1",
+                        cityLocality: "cityLocality",
+                        stateProvince: "stateProvince",
+                        postalCode: "postalCode",
+                        country: "country",
+                    },
+                ],
+            });
+        }).rejects.toThrow(Payabli.ConflictError);
+    });
+
+    test("ReplacePaypointAddresses (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            addresses: [
+                {
+                    type: "physical",
+                    addressLine1: "addressLine1",
+                    cityLocality: "cityLocality",
+                    stateProvince: "stateProvince",
+                    postalCode: "postalCode",
+                    country: "country",
+                },
+                {
+                    type: "physical",
+                    addressLine1: "addressLine1",
+                    cityLocality: "cityLocality",
+                    stateProvince: "stateProvince",
+                    postalCode: "postalCode",
+                    country: "country",
+                },
+            ],
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/v2/paypoints/paypointReference/addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.replacePaypointAddresses("paypointReference", {
+                addresses: [
+                    {
+                        type: "physical",
+                        addressLine1: "addressLine1",
+                        cityLocality: "cityLocality",
+                        stateProvince: "stateProvince",
+                        postalCode: "postalCode",
+                        country: "country",
+                    },
+                    {
+                        type: "physical",
+                        addressLine1: "addressLine1",
+                        cityLocality: "cityLocality",
+                        stateProvince: "stateProvince",
+                        postalCode: "postalCode",
+                        country: "country",
+                    },
+                ],
+            });
+        }).rejects.toThrow(Payabli.InternalServerError);
+    });
+
+    test("DeletePaypointAddresses (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            success: true,
+            message: "Location addresses removed",
+            traceId: "0HNP8M3LB1GJU:0000009C",
+            data: {
+                addresses: [],
+                locationAddress: {
+                    businessAddressReference: "019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
+                    type: "legal",
+                    location: "office",
+                    addressLine1: "200 Sesame Blvd",
+                    addressLine2: "Suite 150",
+                    cityLocality: "New York",
+                    stateProvince: "NY",
+                    postalCode: "10001",
+                    country: "US",
+                },
+                locationSource: "business",
+                _links: {
+                    self: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses",
+                    paypoint: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3",
+                },
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .delete("/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.paypoints.deletePaypointAddresses("019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3");
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("DeletePaypointAddresses (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/v2/paypoints/paypointReference/addresses")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.deletePaypointAddresses("paypointReference");
+        }).rejects.toThrow(Payabli.BadRequestError);
+    });
+
+    test("DeletePaypointAddresses (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/v2/paypoints/paypointReference/addresses")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.deletePaypointAddresses("paypointReference");
+        }).rejects.toThrow(Payabli.UnauthorizedError);
+    });
+
+    test("DeletePaypointAddresses (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/v2/paypoints/paypointReference/addresses")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.deletePaypointAddresses("paypointReference");
+        }).rejects.toThrow(Payabli.NotFoundError);
+    });
+
+    test("DeletePaypointAddresses (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/v2/paypoints/paypointReference/addresses")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.deletePaypointAddresses("paypointReference");
+        }).rejects.toThrow(Payabli.ConflictError);
+    });
+
+    test("DeletePaypointAddresses (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/v2/paypoints/paypointReference/addresses")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paypoints.deletePaypointAddresses("paypointReference");
         }).rejects.toThrow(Payabli.InternalServerError);
     });
 });

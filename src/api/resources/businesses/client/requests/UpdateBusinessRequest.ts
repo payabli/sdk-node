@@ -7,6 +7,14 @@ import type * as Payabli from "../../../../index.js";
  *     {
  *         website: "https://example.org"
  *     }
+ *
+ * @example
+ *     {
+ *         legalAddress: {
+ *             addressLine1: "500 Madison Ave",
+ *             postalCode: "10022"
+ *         }
+ *     }
  */
 export interface UpdateBusinessRequest {
     /** Your own identifier for the business. */
@@ -42,12 +50,12 @@ export interface UpdateBusinessRequest {
     /** The seasons the business operates in. Values are case-insensitive on input and returned capitalized. */
     operatingSeasons?: UpdateBusinessRequest.OperatingSeasons.Item[];
     /**
-     * A non-empty `addressDetails` is rejected on update. Manage a business's
-     * addresses through the `/v2/businesses/{businessReference}/addresses`
-     * endpoints instead. An omitted field or an empty array is accepted as
-     * "no address change requested."
+     * Changes to the business's legal address. Send only the parts you
+     * want to change, and Payabli merges them over the stored legal
+     * address. A request that sends `addressDetails` returns `400`. An
+     * explicit `"addressDetails": null` is accepted.
      */
-    addressDetails?: Payabli.BusinessAddress[];
+    legalAddress?: Payabli.LegalAddressUpdate;
     /** The bank accounts and cards attached to the business. */
     paymentMethods?: Payabli.BusinessPaymentMethod[];
     /**

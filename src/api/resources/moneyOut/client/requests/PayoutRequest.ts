@@ -32,7 +32,7 @@ export interface PayoutRequest {
     doNotCreateBills?: boolean;
     /** When `true`, the payout bypasses the requirement for unique bills, identified by vendor invoice number. This allows you to make more than one payout for a bill, like a split payment. */
     allowDuplicatedBills?: boolean;
-    /** When `true`, Payabli updates the vendor's stored default payment method to the method used in this payout. */
+    /** When `true`, Payabli sets the vendor's preferred payment method (`PaymentMethod`) to the method used in this payout. It doesn't change the vendor's default stored method. */
     updateVendorPaymentMethod?: boolean;
     /**
      * Controls what happens to a payout authorized with `sameDayACH` set to `true` when the capture runs after the same-day ACH cutoff. When `true`, Payabli converts the payout to a standard ACH payment and captures it. When `false`, the capture is declined.

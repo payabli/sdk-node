@@ -31,6 +31,7 @@ export interface AssociatedVendor {
     /** Array of objects describing the vendor's contacts. */
     Contacts?: Payabli.Contacts[] | undefined;
     BillingData?: Payabli.BillingDataResponse | undefined;
+    /** The vendor's preferred payment method. It doesn't decide how a payout is sent, which comes from `paymentMethod.method` in the payout request. It's separate from the vendor's default stored method. */
     PaymentMethod?: string | undefined;
     VendorStatus?: Payabli.Vendorstatus | undefined;
     VendorId?: number | undefined;

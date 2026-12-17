@@ -73,7 +73,7 @@ describe("TaptopayClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { entry: "entry", deviceId: "deviceId" };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

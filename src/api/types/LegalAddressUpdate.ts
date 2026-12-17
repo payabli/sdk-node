@@ -3,12 +3,13 @@
 import type * as Payabli from "../index.js";
 
 /**
- * An address associated with a business.
+ * Changes to the business's legal address. Send only the parts you want
+ * to change. Payabli merges them over the stored legal address. A part
+ * you send can't be blank. A new legal address also becomes the address
+ * of each location that doesn't have its own `physical` address.
  */
-export interface BusinessAddress {
-    /** The address role. */
-    type?: Payabli.AddressType | undefined;
-    /** The physical use of the address. Defaults to `other`. */
+export interface LegalAddressUpdate {
+    /** The physical use of the address. */
     location?: Payabli.BusinessAddressLocation | undefined;
     /** The first line of the street address. */
     addressLine1?: string | undefined;
@@ -20,7 +21,7 @@ export interface BusinessAddress {
     stateProvince?: string | undefined;
     /** The postal or ZIP code. */
     postalCode?: string | undefined;
-    /** The two-character ISO country code. */
+    /** The two-character ISO country code, such as `US`. */
     country?: string | undefined;
     /** The floor, if applicable. */
     floor?: string | undefined;

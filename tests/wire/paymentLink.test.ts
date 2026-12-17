@@ -282,7 +282,7 @@ describe("PaymentLinkClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { invoices: {} };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -627,7 +627,7 @@ describe("PaymentLinkClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -753,7 +753,7 @@ describe("PaymentLinkClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -920,7 +920,7 @@ describe("PaymentLinkClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1085,7 +1085,7 @@ describe("PaymentLinkClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { channel: "email" };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1271,7 +1271,7 @@ describe("PaymentLinkClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1396,7 +1396,7 @@ describe("PaymentLinkClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1587,7 +1587,7 @@ describe("PaymentLinkClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1776,6 +1776,236 @@ describe("PaymentLinkClient", () => {
         expect(response).toEqual(rawResponseBody);
     });
 
+    test("AddPayLinkFromBills (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            contactUs: {
+                emailLabel: "Email",
+                enabled: true,
+                header: "Contact Us",
+                order: 0,
+                paymentIcons: true,
+                phoneLabel: "Phone",
+            },
+            logo: { enabled: true, order: 0 },
+            messageBeforePaying: { enabled: true, label: "Please review your payment details", order: 0 },
+            notes: {
+                enabled: true,
+                header: "Additional Notes",
+                order: 0,
+                placeholder: "Enter any additional notes here",
+                value: "",
+            },
+            page: { description: "Get paid securely", enabled: true, header: "Payment Page", order: 0 },
+            paymentButton: { enabled: true, label: "Pay Now", order: 0 },
+            paymentMethods: {
+                allMethodsChecked: true,
+                allowMultipleMethods: true,
+                defaultMethod: "vcard",
+                enabled: true,
+                header: "Payment Methods",
+                methods: { ach: true, check: true, vcard: true },
+                order: 0,
+                showPreviewVirtualCard: true,
+            },
+            review: { enabled: true, header: "Review Payment", order: 0 },
+            settings: { color: "#000000", language: "en" },
+        };
+        const rawResponseBody = {
+            isSuccess: true,
+            responseData: "multi-XXXXXXX-90b1-4598-b6c7-44cdcbf495d7-1234",
+            responseText: "Success",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/PaymentLink/bill/multiple")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.paymentLink.addPayLinkFromBills({
+            entryPoint: "8cfec329267",
+            billIds: [54323, 54324],
+            mail2: "jo@example.com",
+            contactUs: {
+                emailLabel: "Email",
+                enabled: true,
+                header: "Contact Us",
+                order: 0,
+                paymentIcons: true,
+                phoneLabel: "Phone",
+            },
+            logo: {
+                enabled: true,
+                order: 0,
+            },
+            messageBeforePaying: {
+                enabled: true,
+                label: "Please review your payment details",
+                order: 0,
+            },
+            notes: {
+                enabled: true,
+                header: "Additional Notes",
+                order: 0,
+                placeholder: "Enter any additional notes here",
+                value: "",
+            },
+            page: {
+                description: "Get paid securely",
+                enabled: true,
+                header: "Payment Page",
+                order: 0,
+            },
+            paymentButton: {
+                enabled: true,
+                label: "Pay Now",
+                order: 0,
+            },
+            paymentMethods: {
+                allMethodsChecked: true,
+                allowMultipleMethods: true,
+                defaultMethod: "vcard",
+                enabled: true,
+                header: "Payment Methods",
+                methods: {
+                    ach: true,
+                    check: true,
+                    vcard: true,
+                },
+                order: 0,
+                showPreviewVirtualCard: true,
+            },
+            review: {
+                enabled: true,
+                header: "Review Payment",
+                order: 0,
+            },
+            settings: {
+                color: "#000000",
+                language: "en",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("AddPayLinkFromBills (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/PaymentLink/bill/multiple")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paymentLink.addPayLinkFromBills({
+                entryPoint: "entryPoint",
+            });
+        }).rejects.toThrow(Payabli.BadRequestError);
+    });
+
+    test("AddPayLinkFromBills (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/PaymentLink/bill/multiple")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paymentLink.addPayLinkFromBills({
+                entryPoint: "entryPoint",
+            });
+        }).rejects.toThrow(Payabli.UnauthorizedError);
+    });
+
+    test("AddPayLinkFromBills (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/PaymentLink/bill/multiple")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paymentLink.addPayLinkFromBills({
+                entryPoint: "entryPoint",
+            });
+        }).rejects.toThrow(Payabli.InternalServerError);
+    });
+
+    test("AddPayLinkFromBills (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+
+        server
+            .mockEndpoint()
+            .post("/PaymentLink/bill/multiple")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paymentLink.addPayLinkFromBills({
+                entryPoint: "entryPoint",
+            });
+        }).rejects.toThrow(Payabli.ServiceUnavailableError);
+    });
+
     test("patchOutPaymentLink (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
@@ -1784,7 +2014,7 @@ describe("PaymentLinkClient", () => {
             apiKeyAuth: { apiKey: "test" },
             environment: server.baseUrl,
         });
-        const rawRequestBody = { expirationDate: "2026-06-01T00:00:00Z", status: "Active" };
+        const rawRequestBody = { expirationDate: "2027-06-01" };
         const rawResponseBody = {
             isSuccess: true,
             responseData: "2325-XXXXXXX-90b1-4598-b6c7-44cdcbf495d7-1234",
@@ -1801,8 +2031,7 @@ describe("PaymentLinkClient", () => {
             .build();
 
         const response = await client.paymentLink.patchOutPaymentLink("2325-XXXXXXX-90b1-4598-b6c7-44cdcbf495d7-1234", {
-            expirationDate: "2026-06-01T00:00:00Z",
-            status: "Active",
+            expirationDate: "2027-06-01",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -1942,7 +2171,7 @@ describe("PaymentLinkClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2227,7 +2456,7 @@ describe("PaymentLinkClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

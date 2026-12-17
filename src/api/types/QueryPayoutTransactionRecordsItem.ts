@@ -54,7 +54,7 @@ export interface QueryPayoutTransactionRecordsItem {
     CardToken?: (string | null) | undefined;
     /** Paper check number related to payout transaction. */
     CheckNumber?: string | undefined;
-    /** Object referencing paper check image. */
+    /** Object referencing the paper check image. `furl` is a Payabli-hosted link to the image. Downloading it requires an authenticated request from a caller with access to the payout's paypoint. You can also retrieve the image with [Get payout check image](/developers/api-reference/moneyout/get-payout-check-image) using `filename`. */
     CheckData?: Payabli.FileContent | undefined;
     PaymentData?: Payabli.QueryPayoutTransactionRecordsItemPaymentData | undefined;
     /** Bills associated with this transaction. */

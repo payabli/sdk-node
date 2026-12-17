@@ -44,6 +44,7 @@ export interface VendorQueryRecord {
     ParentOrgName: Payabli.OrgParentName;
     ParentOrgId: Payabli.OrgParentId;
     CreatedDate: Payabli.CreatedAt;
+    /** Date and time the vendor record was last updated. This includes enrichment runs that write data to the vendor, which set `LastUpdated` to the same time as `EnrichedAt`. Enrichment runs with `applyEnrichmentData` set to `false` don't change it. */
     LastUpdated: Payabli.LastModified;
     remitAddress1: Payabli.Remitaddress1 | null;
     remitAddress2: Payabli.Remitaddress2 | null;

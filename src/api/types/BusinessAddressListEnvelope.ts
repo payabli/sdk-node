@@ -12,6 +12,6 @@ export interface BusinessAddressListEnvelope {
     message: string | null;
     /** The trace identifier for the request, useful for support. */
     traceId: string | null;
-    /** The business's addresses. */
-    data: Payabli.BusinessAddressResponse[] | null;
+    /** The business's legal address and its locations' own addresses. */
+    data: Payabli.BusinessAddressesResponse | null;
 }

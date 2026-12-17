@@ -9,23 +9,24 @@ import type * as Payabli from "../index.js";
  * - `{ method: "check" }` - Check payment method
  * - `{ method: "ach", achHolder: "...", achRouting: "...", achAccount: "...", achAccountType: "..." }` - ACH payment method with bank details
  * - `{ method: "ach", storedMethodId: "..." }` - ACH payment method using stored method ID
+ * - `{ method: "ach" }` - ACH payment method using the vendor's existing ACH details
  * - `{ method: "wire", achHolder: "...", achRouting: "...", achAccount: "...", achAccountType: "..." }` - Wire transfer payment method (US only, irrevocable)
  * - `{ method: "rtp", achHolder: "...", achRouting: "...", achAccount: "...", achAccountType: "..." }` - Real-Time Payments method (US only, irrevocable)
  */
 export interface AuthorizePaymentMethod {
     /** Payment method type - "managed", "vcard", "check", "ach", "wire", or "rtp" */
     method: string;
-    /** Account holder name for ACH payments. Required when method is "ach" and not using `storedMethodId`. */
+    /** Account holder name for ACH payments. Required when you send a new bank account instead of `storedMethodId`. To pay an account the vendor already has, leave out the bank details. See `storedMethodId`. */
     achHolder?: string | undefined;
-    /** Bank routing number for ACH payments. Required when method is "ach" and not using `storedMethodId`. */
+    /** Bank routing number for ACH payments. Required when you send a new bank account instead of `storedMethodId`. To pay an account the vendor already has, leave out the bank details. See `storedMethodId`. */
     achRouting?: string | undefined;
-    /** Bank account number for ACH payments. Required when method is "ach" and not using `storedMethodId`. */
+    /** Bank account number for ACH payments. Required when you send a new bank account instead of `storedMethodId`. To pay an account the vendor already has, leave out the bank details. See `storedMethodId`. */
     achAccount?: string | undefined;
-    /** Account type for ACH payments ("checking" or "savings"). Required when method is "ach" and not using `storedMethodId`. */
+    /** Account type for ACH payments ("checking" or "savings"). Required when you send a new bank account instead of `storedMethodId`. To pay an account the vendor already has, leave out the bank details. See `storedMethodId`. */
     achAccountType?: string | undefined;
     achCode?: Payabli.AchSecCode | undefined;
     achHolderType?: Payabli.AchHolderType | undefined;
-    /** ID of the stored ACH payment method. Only applicable when method is `ach`. Use this to reference a previously saved ACH method instead of providing bank details directly. */
+    /** ID of the stored ACH payment method. Only applicable when method is `ach`. Use this to pay a specific saved ACH method instead of providing bank details directly. If you leave out both `storedMethodId` and bank details, Payabli uses the vendor's existing ACH details: bank details still in the vendor's `billingData`, then the vendor's default stored method, then the ACH method stored last. The payout fails with `3731` only when the vendor has no ACH method. */
     storedMethodId?: string | undefined;
     initiator?: Payabli.Initiator | undefined;
     storedMethodUsageType?: Payabli.StoredMethodUsageType | undefined;

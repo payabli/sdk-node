@@ -155,7 +155,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -419,7 +419,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -529,7 +529,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().delete("/Vendor/1").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -746,6 +746,8 @@ describe("VendorClient", () => {
                         checkAccepted: "yes",
                     },
                 },
+                fieldsUpdated: [],
+                fieldsSkipped: ["Address1", "Zip"],
             },
         };
 
@@ -775,6 +777,71 @@ describe("VendorClient", () => {
             apiKeyAuth: { apiKey: "test" },
             environment: server.baseUrl,
         });
+        const rawRequestBody = {
+            vendorId: 456,
+            scope: ["web_search"],
+            applyEnrichmentData: true,
+            overwriteExistingData: true,
+        };
+        const rawResponseBody = {
+            isSuccess: true,
+            responseCode: 1,
+            responseText: "Success",
+            responseData: {
+                enrichmentId: "enrich-456-1c6c2b50",
+                status: "completed",
+                stagesTriggered: ["web_search"],
+                vendorPayoutReady: true,
+                enrichmentData: {
+                    webSearch: {
+                        phone: "5555550200",
+                        phoneType: "main",
+                        email: "ap@greenfield-landscaping.com",
+                        emailType: "billing",
+                        street: "456 Commerce Blvd",
+                        city: "Indianapolis",
+                        state: "IN",
+                        zipCode: "46201",
+                        country: "US",
+                        addressType: "business",
+                        paymentLink: "https://greenfield-landscaping.com/pay",
+                        paymentLinkType: "payment_portal",
+                        cardAccepted: "yes",
+                        achAccepted: "unable to determine",
+                        checkAccepted: "yes",
+                    },
+                },
+                fieldsUpdated: ["Address1", "Zip"],
+                fieldsSkipped: [],
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/Vendor/enrich/8cfec329267")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.vendor.enrichVendor("8cfec329267", {
+            vendorId: 456,
+            scope: ["web_search"],
+            applyEnrichmentData: true,
+            overwriteExistingData: true,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("EnrichVendor (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { vendorId: 1000000 };
         const rawResponseBody = { key: "value" };
 
@@ -794,7 +861,7 @@ describe("VendorClient", () => {
         }).rejects.toThrow(Payabli.BadRequestError);
     });
 
-    test("EnrichVendor (5)", async () => {
+    test("EnrichVendor (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,
@@ -803,7 +870,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { vendorId: 1000000 };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -821,7 +888,7 @@ describe("VendorClient", () => {
         }).rejects.toThrow(Payabli.UnauthorizedError);
     });
 
-    test("EnrichVendor (6)", async () => {
+    test("EnrichVendor (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,
@@ -848,7 +915,7 @@ describe("VendorClient", () => {
         }).rejects.toThrow(Payabli.InternalServerError);
     });
 
-    test("EnrichVendor (7)", async () => {
+    test("EnrichVendor (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,
@@ -962,7 +1029,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { vendorId: 1000000 };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1165,7 +1232,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

@@ -6,6 +6,18 @@ import type * as Payabli from "../../../../index.js";
  * @example
  *     {
  *         cardToken: "gc_abc123def456",
+ *         status: "Inactive"
+ *     }
+ *
+ * @example
+ *     {
+ *         cardToken: "gc_abc123def456",
+ *         status: "Active"
+ *     }
+ *
+ * @example
+ *     {
+ *         cardToken: "gc_abc123def456",
  *         status: "Cancelled"
  *     }
  *

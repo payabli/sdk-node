@@ -102,10 +102,7 @@ export class BusinessesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -145,6 +142,14 @@ export class BusinessesClient {
      *         phone: ["3055551212"],
      *         emails: ["ops@example.com"],
      *         merchantCatCode: "5814",
+     *         legalAddress: {
+     *             addressLine1: "200 Sesame Blvd",
+     *             addressLine2: "Suite 150",
+     *             cityLocality: "New York",
+     *             stateProvince: "NY",
+     *             postalCode: "10001",
+     *             country: "US"
+     *         },
      *         paymentMethods: [{
      *                 type: "bank_account",
      *                 name: "Operating account",
@@ -219,10 +224,7 @@ export class BusinessesClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new Payabli.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -298,10 +300,7 @@ export class BusinessesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -394,10 +393,7 @@ export class BusinessesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
@@ -422,7 +418,9 @@ export class BusinessesClient {
     }
 
     /**
-     * Applies a partial update to a business. Send only the fields you want to change.
+     * Applies a partial update to a business. Send only the fields you want
+     * to change. To change the business's legal address, send
+     * `legalAddress` with the parts you want to change.
      *
      * @param {string} businessReference - The business reference (`businessUuid`).
      * @param {Payabli.UpdateBusinessRequest} request
@@ -438,6 +436,14 @@ export class BusinessesClient {
      * @example
      *     await client.businesses.updateBusiness("019fed1a-3d6e-75d3-a81e-cba3874b0a55", {
      *         website: "https://example.org"
+     *     })
+     *
+     * @example
+     *     await client.businesses.updateBusiness("019fed1a-3d6e-75d3-a81e-cba3874b0a55", {
+     *         legalAddress: {
+     *             addressLine1: "500 Madison Ave",
+     *             postalCode: "10022"
+     *         }
      *     })
      */
     public updateBusiness(
@@ -491,10 +497,7 @@ export class BusinessesClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -575,10 +578,7 @@ export class BusinessesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -601,7 +601,14 @@ export class BusinessesClient {
     }
 
     /**
-     * Lists the addresses on a business. Each address is identified by its `businessAddressReference`.
+     * Returns the business's legal address and the addresses that belong to
+     * each of its locations (paypoints). Only locations that have their own
+     * addresses are listed, oldest first. The response isn't paged.
+     *
+     * To change the legal address, use
+     * [Update a business](/developers/api-reference/businesses/update-a-business)
+     * with `legalAddress`. To manage one location's addresses, use
+     * [Replace a paypoint's addresses](/developers/api-reference/paypoints/replace-paypoint-addresses).
      *
      * @param {string} businessReference - The business reference (`businessUuid`).
      * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -659,10 +666,7 @@ export class BusinessesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -681,390 +685,6 @@ export class BusinessesClient {
             _response.rawResponse,
             "GET",
             "/v2/businesses/{businessReference}/addresses",
-        );
-    }
-
-    /**
-     * Adds an address to a business. Returns the new address and its `businessAddressReference`.
-     *
-     * @param {string} businessReference - The business reference (`businessUuid`).
-     * @param {Payabli.CreateBusinessAddressRequest} request
-     * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link Payabli.BadRequestError}
-     * @throws {@link Payabli.UnauthorizedError}
-     * @throws {@link Payabli.NotFoundError}
-     * @throws {@link Payabli.InternalServerError}
-     * @throws {@link errors.PayabliError}
-     * @throws {@link errors.PayabliTimeoutError}
-     *
-     * @example
-     *     await client.businesses.createBusinessAddress("019fed1a-3d6e-75d3-a81e-cba3874b0a55", {
-     *         type: "mailing",
-     *         location: "warehouse",
-     *         addressLine1: "202 Warehouse Ln",
-     *         cityLocality: "Austin",
-     *         stateProvince: "TX",
-     *         postalCode: "73302",
-     *         country: "US"
-     *     })
-     */
-    public createBusinessAddress(
-        businessReference: string,
-        request: Payabli.CreateBusinessAddressRequest,
-        requestOptions?: BusinessesClient.RequestOptions,
-    ): core.HttpResponsePromise<Payabli.BusinessAddressEnvelope> {
-        return core.HttpResponsePromise.fromPromise(
-            this.__createBusinessAddress(businessReference, request, requestOptions),
-        );
-    }
-
-    private async __createBusinessAddress(
-        businessReference: string,
-        request: Payabli.CreateBusinessAddressRequest,
-        requestOptions?: BusinessesClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Payabli.BusinessAddressEnvelope>> {
-        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }] };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
-            endpointMetadata: _metadata,
-        });
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PayabliEnvironment.Sandbox,
-                `v2/businesses/${core.url.encodePathParam(businessReference)}/addresses`,
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            endpointMetadata: _metadata,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as Payabli.BusinessAddressEnvelope, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
-                case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                case 500:
-                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
-                default:
-                    throw new errors.PayabliError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "POST",
-            "/v2/businesses/{businessReference}/addresses",
-        );
-    }
-
-    /**
-     * Retrieves a single business address by its `businessAddressReference`.
-     *
-     * @param {string} businessReference - The business reference (`businessUuid`).
-     * @param {string} businessAddressReference - The business address reference.
-     * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link Payabli.UnauthorizedError}
-     * @throws {@link Payabli.NotFoundError}
-     * @throws {@link Payabli.InternalServerError}
-     * @throws {@link errors.PayabliError}
-     * @throws {@link errors.PayabliTimeoutError}
-     *
-     * @example
-     *     await client.businesses.getBusinessAddress("019fed1a-3d6e-75d3-a81e-cba3874b0a55", "019fed1a-84a6-7043-a6c0-e8aa2d4bec36")
-     */
-    public getBusinessAddress(
-        businessReference: string,
-        businessAddressReference: string,
-        requestOptions?: BusinessesClient.RequestOptions,
-    ): core.HttpResponsePromise<Payabli.BusinessAddressEnvelope> {
-        return core.HttpResponsePromise.fromPromise(
-            this.__getBusinessAddress(businessReference, businessAddressReference, requestOptions),
-        );
-    }
-
-    private async __getBusinessAddress(
-        businessReference: string,
-        businessAddressReference: string,
-        requestOptions?: BusinessesClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Payabli.BusinessAddressEnvelope>> {
-        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }] };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
-            endpointMetadata: _metadata,
-        });
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PayabliEnvironment.Sandbox,
-                `v2/businesses/${core.url.encodePathParam(businessReference)}/addresses/${core.url.encodePathParam(businessAddressReference)}`,
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            endpointMetadata: _metadata,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as Payabli.BusinessAddressEnvelope, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                case 500:
-                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
-                default:
-                    throw new errors.PayabliError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "GET",
-            "/v2/businesses/{businessReference}/addresses/{businessAddressReference}",
-        );
-    }
-
-    /**
-     * Removes an address from a business.
-     *
-     * @param {string} businessReference - The business reference (`businessUuid`).
-     * @param {string} businessAddressReference - The business address reference.
-     * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link Payabli.UnauthorizedError}
-     * @throws {@link Payabli.NotFoundError}
-     * @throws {@link Payabli.InternalServerError}
-     * @throws {@link errors.PayabliError}
-     * @throws {@link errors.PayabliTimeoutError}
-     *
-     * @example
-     *     await client.businesses.deleteBusinessAddress("019fed1a-3d6e-75d3-a81e-cba3874b0a55", "019fed1a-67d6-768a-b4cc-29d4299e21d9")
-     */
-    public deleteBusinessAddress(
-        businessReference: string,
-        businessAddressReference: string,
-        requestOptions?: BusinessesClient.RequestOptions,
-    ): core.HttpResponsePromise<Payabli.BusinessAddressDeletedEnvelope> {
-        return core.HttpResponsePromise.fromPromise(
-            this.__deleteBusinessAddress(businessReference, businessAddressReference, requestOptions),
-        );
-    }
-
-    private async __deleteBusinessAddress(
-        businessReference: string,
-        businessAddressReference: string,
-        requestOptions?: BusinessesClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Payabli.BusinessAddressDeletedEnvelope>> {
-        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }] };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
-            endpointMetadata: _metadata,
-        });
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PayabliEnvironment.Sandbox,
-                `v2/businesses/${core.url.encodePathParam(businessReference)}/addresses/${core.url.encodePathParam(businessAddressReference)}`,
-            ),
-            method: "DELETE",
-            headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            endpointMetadata: _metadata,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: _response.body as Payabli.BusinessAddressDeletedEnvelope,
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                case 500:
-                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
-                default:
-                    throw new errors.PayabliError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "DELETE",
-            "/v2/businesses/{businessReference}/addresses/{businessAddressReference}",
-        );
-    }
-
-    /**
-     * Applies a partial update to a business address. Send only the fields you want to change; omitted fields are kept.
-     *
-     * @param {string} businessReference - The business reference (`businessUuid`).
-     * @param {string} businessAddressReference - The business address reference.
-     * @param {Payabli.UpdateBusinessAddressRequest} request
-     * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link Payabli.BadRequestError}
-     * @throws {@link Payabli.UnauthorizedError}
-     * @throws {@link Payabli.NotFoundError}
-     * @throws {@link Payabli.InternalServerError}
-     * @throws {@link errors.PayabliError}
-     * @throws {@link errors.PayabliTimeoutError}
-     *
-     * @example
-     *     await client.businesses.updateBusinessAddress("019fed1a-3d6e-75d3-a81e-cba3874b0a55", "019fed1a-67d6-768a-b4cc-29d4299e21d9", {
-     *         type: "billing"
-     *     })
-     */
-    public updateBusinessAddress(
-        businessReference: string,
-        businessAddressReference: string,
-        request: Payabli.UpdateBusinessAddressRequest = {},
-        requestOptions?: BusinessesClient.RequestOptions,
-    ): core.HttpResponsePromise<Payabli.BusinessAddressEnvelope> {
-        return core.HttpResponsePromise.fromPromise(
-            this.__updateBusinessAddress(businessReference, businessAddressReference, request, requestOptions),
-        );
-    }
-
-    private async __updateBusinessAddress(
-        businessReference: string,
-        businessAddressReference: string,
-        request: Payabli.UpdateBusinessAddressRequest = {},
-        requestOptions?: BusinessesClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Payabli.BusinessAddressEnvelope>> {
-        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }] };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
-            endpointMetadata: _metadata,
-        });
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PayabliEnvironment.Sandbox,
-                `v2/businesses/${core.url.encodePathParam(businessReference)}/addresses/${core.url.encodePathParam(businessAddressReference)}`,
-            ),
-            method: "PATCH",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            endpointMetadata: _metadata,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as Payabli.BusinessAddressEnvelope, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
-                case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                case 500:
-                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
-                default:
-                    throw new errors.PayabliError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "PATCH",
-            "/v2/businesses/{businessReference}/addresses/{businessAddressReference}",
         );
     }
 
@@ -1127,10 +747,7 @@ export class BusinessesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -1249,10 +866,7 @@ export class BusinessesClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -1338,10 +952,7 @@ export class BusinessesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -1427,10 +1038,7 @@ export class BusinessesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -1528,10 +1136,7 @@ export class BusinessesClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:

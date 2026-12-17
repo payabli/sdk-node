@@ -59,7 +59,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/v2/businesses").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -102,6 +102,14 @@ describe("BusinessesClient", () => {
             phone: ["3055551212"],
             emails: ["ops@example.com"],
             merchantCatCode: "5814",
+            legalAddress: {
+                addressLine1: "200 Sesame Blvd",
+                addressLine2: "Suite 150",
+                cityLocality: "New York",
+                stateProvince: "NY",
+                postalCode: "10001",
+                country: "US",
+            },
             paymentMethods: [
                 {
                     type: "bank_account",
@@ -158,6 +166,14 @@ describe("BusinessesClient", () => {
             phone: ["3055551212"],
             emails: ["ops@example.com"],
             merchantCatCode: "5814",
+            legalAddress: {
+                addressLine1: "200 Sesame Blvd",
+                addressLine2: "Suite 150",
+                cityLocality: "New York",
+                stateProvince: "NY",
+                postalCode: "10001",
+                country: "US",
+            },
             paymentMethods: [
                 {
                     type: "bank_account",
@@ -224,7 +240,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { legalName: "legalName" };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -324,7 +340,17 @@ describe("BusinessesClient", () => {
                 merchantCatCode: "5814",
                 phone: ["3055551212"],
                 emails: ["ops@example.com"],
-                addressDetails: [],
+                legalAddress: {
+                    businessAddressReference: "019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
+                    type: "legal",
+                    location: "office",
+                    addressLine1: "200 Sesame Blvd",
+                    addressLine2: "Suite 150",
+                    cityLocality: "New York",
+                    stateProvince: "NY",
+                    postalCode: "10001",
+                    country: "US",
+                },
                 paymentMethods: [
                     {
                         type: "bank_account",
@@ -380,7 +406,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -489,7 +515,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -623,6 +649,44 @@ describe("BusinessesClient", () => {
             apiKeyAuth: { apiKey: "test" },
             environment: server.baseUrl,
         });
+        const rawRequestBody = { legalAddress: { addressLine1: "500 Madison Ave", postalCode: "10022" } };
+        const rawResponseBody = {
+            success: true,
+            message: "Business updated successfully",
+            traceId: "0HNNKQIN7BJO1:00000017",
+            data: {
+                _links: { self: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55" },
+                businessUuid: "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
+                lastUpdated: "2026-08-10T19:16:02.1187204Z",
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.businesses.updateBusiness("019fed1a-3d6e-75d3-a81e-cba3874b0a55", {
+            legalAddress: {
+                addressLine1: "500 Madison Ave",
+                postalCode: "10022",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("UpdateBusiness (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PayabliClient({
+            maxRetries: 0,
+            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
+            apiKeyAuth: { apiKey: "test" },
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
@@ -640,7 +704,7 @@ describe("BusinessesClient", () => {
         }).rejects.toThrow(Payabli.BadRequestError);
     });
 
-    test("UpdateBusiness (3)", async () => {
+    test("UpdateBusiness (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,
@@ -649,7 +713,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -665,7 +729,7 @@ describe("BusinessesClient", () => {
         }).rejects.toThrow(Payabli.UnauthorizedError);
     });
 
-    test("UpdateBusiness (4)", async () => {
+    test("UpdateBusiness (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,
@@ -690,7 +754,7 @@ describe("BusinessesClient", () => {
         }).rejects.toThrow(Payabli.NotFoundError);
     });
 
-    test("UpdateBusiness (5)", async () => {
+    test("UpdateBusiness (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
             maxRetries: 0,
@@ -743,7 +807,17 @@ describe("BusinessesClient", () => {
                 merchantCatCode: "5814",
                 phone: ["3055551212"],
                 emails: ["ops@example.com"],
-                addressDetails: [],
+                legalAddress: {
+                    businessAddressReference: "019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
+                    type: "legal",
+                    location: "office",
+                    addressLine1: "200 Sesame Blvd",
+                    addressLine2: "Suite 150",
+                    cityLocality: "New York",
+                    stateProvince: "NY",
+                    postalCode: "10001",
+                    country: "US",
+                },
                 paymentMethods: [
                     {
                         type: "bank_account",
@@ -799,7 +873,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -875,13 +949,9 @@ describe("BusinessesClient", () => {
             success: true,
             message: "Addresses retrieved successfully",
             traceId: "0HNOF89NNTM7O:00000026",
-            data: [
-                {
-                    _links: {
-                        self: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-849f-729f-be21-d6395f155ccd",
-                        business: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-                    },
-                    businessAddressReference: "019fed1a-849f-729f-be21-d6395f155ccd",
+            data: {
+                legalAddress: {
+                    businessAddressReference: "019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
                     type: "legal",
                     location: "office",
                     addressLine1: "200 Sesame Blvd",
@@ -890,27 +960,26 @@ describe("BusinessesClient", () => {
                     stateProvince: "NY",
                     postalCode: "10001",
                     country: "US",
-                    floor: null,
-                    suiteApartNumber: null,
                 },
-                {
-                    _links: {
-                        self: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
-                        business: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55",
+                locations: [
+                    {
+                        paypointReference: "019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3",
+                        dbaName: "Rose Gardens Downtown",
+                        addresses: [
+                            {
+                                paypointAddressReference: "01a0b2c4-5d6e-7f80-9a1b-2c3d4e5f6a7b",
+                                type: "physical",
+                                location: "retail",
+                                addressLine1: "88 Greenwich St",
+                                cityLocality: "New York",
+                                stateProvince: "NY",
+                                postalCode: "10006",
+                                country: "US",
+                            },
+                        ],
                     },
-                    businessAddressReference: "019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
-                    type: "shipping",
-                    location: "warehouse",
-                    addressLine1: "201 Warehouse Ln",
-                    addressLine2: null,
-                    cityLocality: "Austin",
-                    stateProvince: "TX",
-                    postalCode: "73302",
-                    country: "US",
-                    floor: null,
-                    suiteApartNumber: null,
-                },
-            ],
+                ],
+            },
         };
 
         server
@@ -934,7 +1003,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -997,603 +1066,6 @@ describe("BusinessesClient", () => {
         }).rejects.toThrow(Payabli.InternalServerError);
     });
 
-    test("CreateBusinessAddress (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-        const rawRequestBody = {
-            type: "mailing",
-            location: "warehouse",
-            addressLine1: "202 Warehouse Ln",
-            cityLocality: "Austin",
-            stateProvince: "TX",
-            postalCode: "73302",
-            country: "US",
-        };
-        const rawResponseBody = {
-            success: true,
-            message: "Address added successfully",
-            traceId: "0HNOF89NNTM7O:00000092",
-            data: {
-                _links: {
-                    self: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-67d6-768a-b4cc-29d4299e21d9",
-                    business: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-                },
-                businessAddressReference: "019fed1a-67d6-768a-b4cc-29d4299e21d9",
-                type: "mailing",
-                location: "warehouse",
-                addressLine1: "202 Warehouse Ln",
-                addressLine2: null,
-                cityLocality: "Austin",
-                stateProvince: "TX",
-                postalCode: "73302",
-                country: "US",
-                floor: null,
-                suiteApartNumber: null,
-            },
-        };
-
-        server
-            .mockEndpoint()
-            .post("/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.businesses.createBusinessAddress("019fed1a-3d6e-75d3-a81e-cba3874b0a55", {
-            type: "mailing",
-            location: "warehouse",
-            addressLine1: "202 Warehouse Ln",
-            cityLocality: "Austin",
-            stateProvince: "TX",
-            postalCode: "73302",
-            country: "US",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("CreateBusinessAddress (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-        const rawRequestBody = {
-            type: "legal",
-            addressLine1: "addressLine1",
-            cityLocality: "cityLocality",
-            stateProvince: "stateProvince",
-            postalCode: "postalCode",
-            country: "country",
-        };
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/v2/businesses/businessReference/addresses")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(400)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.createBusinessAddress("businessReference", {
-                type: "legal",
-                addressLine1: "addressLine1",
-                cityLocality: "cityLocality",
-                stateProvince: "stateProvince",
-                postalCode: "postalCode",
-                country: "country",
-            });
-        }).rejects.toThrow(Payabli.BadRequestError);
-    });
-
-    test("CreateBusinessAddress (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-        const rawRequestBody = {
-            type: "legal",
-            addressLine1: "addressLine1",
-            cityLocality: "cityLocality",
-            stateProvince: "stateProvince",
-            postalCode: "postalCode",
-            country: "country",
-        };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
-
-        server
-            .mockEndpoint()
-            .post("/v2/businesses/businessReference/addresses")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.createBusinessAddress("businessReference", {
-                type: "legal",
-                addressLine1: "addressLine1",
-                cityLocality: "cityLocality",
-                stateProvince: "stateProvince",
-                postalCode: "postalCode",
-                country: "country",
-            });
-        }).rejects.toThrow(Payabli.UnauthorizedError);
-    });
-
-    test("CreateBusinessAddress (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-        const rawRequestBody = {
-            type: "legal",
-            addressLine1: "addressLine1",
-            cityLocality: "cityLocality",
-            stateProvince: "stateProvince",
-            postalCode: "postalCode",
-            country: "country",
-        };
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/v2/businesses/businessReference/addresses")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(404)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.createBusinessAddress("businessReference", {
-                type: "legal",
-                addressLine1: "addressLine1",
-                cityLocality: "cityLocality",
-                stateProvince: "stateProvince",
-                postalCode: "postalCode",
-                country: "country",
-            });
-        }).rejects.toThrow(Payabli.NotFoundError);
-    });
-
-    test("CreateBusinessAddress (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-        const rawRequestBody = {
-            type: "legal",
-            addressLine1: "addressLine1",
-            cityLocality: "cityLocality",
-            stateProvince: "stateProvince",
-            postalCode: "postalCode",
-            country: "country",
-        };
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/v2/businesses/businessReference/addresses")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(500)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.createBusinessAddress("businessReference", {
-                type: "legal",
-                addressLine1: "addressLine1",
-                cityLocality: "cityLocality",
-                stateProvince: "stateProvince",
-                postalCode: "postalCode",
-                country: "country",
-            });
-        }).rejects.toThrow(Payabli.InternalServerError);
-    });
-
-    test("GetBusinessAddress (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-
-        const rawResponseBody = {
-            success: true,
-            message: "Address retrieved successfully",
-            traceId: "0HNOF89NNTM7O:00000058",
-            data: {
-                _links: {
-                    self: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
-                    business: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-                },
-                businessAddressReference: "019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
-                type: "shipping",
-                location: "warehouse",
-                addressLine1: "201 Warehouse Ln",
-                addressLine2: null,
-                cityLocality: "Austin",
-                stateProvince: "TX",
-                postalCode: "73302",
-                country: "US",
-                floor: null,
-                suiteApartNumber: null,
-            },
-        };
-
-        server
-            .mockEndpoint()
-            .get("/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-84a6-7043-a6c0-e8aa2d4bec36")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.businesses.getBusinessAddress(
-            "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-            "019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
-        );
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("GetBusinessAddress (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
-
-        server
-            .mockEndpoint()
-            .get("/v2/businesses/businessReference/addresses/businessAddressReference")
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.getBusinessAddress("businessReference", "businessAddressReference");
-        }).rejects.toThrow(Payabli.UnauthorizedError);
-    });
-
-    test("GetBusinessAddress (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/v2/businesses/businessReference/addresses/businessAddressReference")
-            .respondWith()
-            .statusCode(404)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.getBusinessAddress("businessReference", "businessAddressReference");
-        }).rejects.toThrow(Payabli.NotFoundError);
-    });
-
-    test("GetBusinessAddress (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/v2/businesses/businessReference/addresses/businessAddressReference")
-            .respondWith()
-            .statusCode(500)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.getBusinessAddress("businessReference", "businessAddressReference");
-        }).rejects.toThrow(Payabli.InternalServerError);
-    });
-
-    test("DeleteBusinessAddress (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-
-        const rawResponseBody = {
-            success: true,
-            message: "Address removed successfully",
-            traceId: "0HNOF89NNTM7N:000000DF",
-            data: {
-                _links: { self: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55" },
-                businessUuid: "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-                businessAddressReference: "019fed1a-67d6-768a-b4cc-29d4299e21d9",
-                deletedAt: "2026-09-10T16:15:44.3546441Z",
-            },
-        };
-
-        server
-            .mockEndpoint()
-            .delete(
-                "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-67d6-768a-b4cc-29d4299e21d9",
-            )
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.businesses.deleteBusinessAddress(
-            "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-            "019fed1a-67d6-768a-b4cc-29d4299e21d9",
-        );
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("DeleteBusinessAddress (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
-
-        server
-            .mockEndpoint()
-            .delete("/v2/businesses/businessReference/addresses/businessAddressReference")
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.deleteBusinessAddress("businessReference", "businessAddressReference");
-        }).rejects.toThrow(Payabli.UnauthorizedError);
-    });
-
-    test("DeleteBusinessAddress (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .delete("/v2/businesses/businessReference/addresses/businessAddressReference")
-            .respondWith()
-            .statusCode(404)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.deleteBusinessAddress("businessReference", "businessAddressReference");
-        }).rejects.toThrow(Payabli.NotFoundError);
-    });
-
-    test("DeleteBusinessAddress (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .delete("/v2/businesses/businessReference/addresses/businessAddressReference")
-            .respondWith()
-            .statusCode(500)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.deleteBusinessAddress("businessReference", "businessAddressReference");
-        }).rejects.toThrow(Payabli.InternalServerError);
-    });
-
-    test("UpdateBusinessAddress (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-        const rawRequestBody = { type: "billing" };
-        const rawResponseBody = {
-            success: true,
-            message: "Address updated successfully",
-            traceId: "0HNOF89NNTM7O:000000C9",
-            data: {
-                _links: {
-                    self: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-67d6-768a-b4cc-29d4299e21d9",
-                    business: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-                },
-                businessAddressReference: "019fed1a-67d6-768a-b4cc-29d4299e21d9",
-                type: "billing",
-                location: "warehouse",
-                addressLine1: "202 Warehouse Ln",
-                addressLine2: null,
-                cityLocality: "Austin",
-                stateProvince: "TX",
-                postalCode: "73302",
-                country: "US",
-                floor: null,
-                suiteApartNumber: null,
-            },
-        };
-
-        server
-            .mockEndpoint()
-            .patch("/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-67d6-768a-b4cc-29d4299e21d9")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.businesses.updateBusinessAddress(
-            "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-            "019fed1a-67d6-768a-b4cc-29d4299e21d9",
-            {
-                type: "billing",
-            },
-        );
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("UpdateBusinessAddress (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-        const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .patch("/v2/businesses/businessReference/addresses/businessAddressReference")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(400)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.updateBusinessAddress("businessReference", "businessAddressReference");
-        }).rejects.toThrow(Payabli.BadRequestError);
-    });
-
-    test("UpdateBusinessAddress (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-        const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
-
-        server
-            .mockEndpoint()
-            .patch("/v2/businesses/businessReference/addresses/businessAddressReference")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.updateBusinessAddress("businessReference", "businessAddressReference");
-        }).rejects.toThrow(Payabli.UnauthorizedError);
-    });
-
-    test("UpdateBusinessAddress (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-        const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .patch("/v2/businesses/businessReference/addresses/businessAddressReference")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(404)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.updateBusinessAddress("businessReference", "businessAddressReference");
-        }).rejects.toThrow(Payabli.NotFoundError);
-    });
-
-    test("UpdateBusinessAddress (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new PayabliClient({
-            maxRetries: 0,
-            bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" },
-            apiKeyAuth: { apiKey: "test" },
-            environment: server.baseUrl,
-        });
-        const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .patch("/v2/businesses/businessReference/addresses/businessAddressReference")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(500)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.businesses.updateBusinessAddress("businessReference", "businessAddressReference");
-        }).rejects.toThrow(Payabli.InternalServerError);
-    });
-
     test("ListBusinessPeople (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PayabliClient({
@@ -1653,7 +1125,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1857,7 +1329,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { personReference: "personReference" };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1989,7 +1461,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2084,7 +1556,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -2237,7 +1709,7 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

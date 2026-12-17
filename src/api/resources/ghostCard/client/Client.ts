@@ -28,7 +28,7 @@ export class GhostCardClient {
      *
      * Unlike single-use virtual cards issued as part of a payout transaction, ghost cards aren't tied to a specific payout. They're issued directly to a vendor and can be reused up to a configurable number of times within the card's spending limits.
      *
-     * Only one active ghost card can exist per vendor per paypoint. If the vendor already has one, the request fails with error `7067`. To issue a new card to the same vendor, cancel the existing card first. Canceled and expired cards don't count toward this limit. See [Cancel ghost card](/developers/api-reference/cards/cancel-ghost-card).
+     * Only one ghost card can exist per vendor per paypoint. If the vendor already has an active or inactive card (a paused card is inactive), the request fails with error `7067`. To issue a new card to the same vendor, cancel the existing card first. Canceled and expired cards don't count toward this limit. See [Cancel ghost card](/developers/api-reference/cards/cancel-ghost-card).
      *
      * @param {Payabli.Entry} entry - The entity's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
      * @param {Payabli.CreateGhostCardRequestBody} request
@@ -111,10 +111,7 @@ export class GhostCardClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -205,10 +202,7 @@ export class GhostCardClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
@@ -234,7 +228,9 @@ export class GhostCardClient {
     }
 
     /**
-     * Updates the status of a virtual card (including ghost cards) under a paypoint.
+     * Updates the status of a virtual card or a ghost card under a paypoint. For a ghost card, use
+     * this endpoint to pause (`Inactive`), unpause (`Active`), or cancel (`Cancelled`) the card.
+     * The card must belong to the paypoint in `entry`.
      *
      * @param {Payabli.Entry} entry - The entity's entrypoint identifier. [Learn more](/developers/api-reference/api-overview#entrypoint-vs-entry)
      * @param {Payabli.UpdateCardRequestBody} request
@@ -246,6 +242,18 @@ export class GhostCardClient {
      * @throws {@link Payabli.ServiceUnavailableError}
      * @throws {@link errors.PayabliError}
      * @throws {@link errors.PayabliTimeoutError}
+     *
+     * @example
+     *     await client.ghostCard.updateCard("8cfec329267", {
+     *         cardToken: "gc_abc123def456",
+     *         status: "Inactive"
+     *     })
+     *
+     * @example
+     *     await client.ghostCard.updateCard("8cfec329267", {
+     *         cardToken: "gc_abc123def456",
+     *         status: "Active"
+     *     })
      *
      * @example
      *     await client.ghostCard.updateCard("8cfec329267", {
@@ -310,10 +318,7 @@ export class GhostCardClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 case 503:

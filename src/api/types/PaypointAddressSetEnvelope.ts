@@ -3,15 +3,15 @@
 import type * as Payabli from "../index.js";
 
 /**
- * Standard boarding response envelope wrapping a removed business address.
+ * Standard boarding response envelope wrapping a location's addresses.
  */
-export interface BusinessAddressDeletedEnvelope {
+export interface PaypointAddressSetEnvelope {
     /** Whether the request succeeded. */
     success: boolean;
     /** A human-readable result message. */
     message: string | null;
     /** The trace identifier for the request, useful for support. */
     traceId: string | null;
-    /** The removed business address. */
-    data: Payabli.BusinessAddressDeletedResponse | null;
+    /** The location's addresses. */
+    data: Payabli.PaypointAddressSetResponse | null;
 }

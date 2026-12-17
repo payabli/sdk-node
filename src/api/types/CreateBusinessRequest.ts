@@ -38,8 +38,12 @@ export interface CreateBusinessRequest {
     emails?: string[] | undefined;
     /** The seasons the business operates in. Values are case-insensitive on input and returned capitalized. */
     operatingSeasons?: CreateBusinessRequest.OperatingSeasons.Item[] | undefined;
-    /** The business's addresses. */
-    addressDetails?: Payabli.BusinessAddressCreate[] | undefined;
+    /**
+     * The business's legal address. A request that sends `addressDetails`
+     * instead returns `400`. An explicit `"addressDetails": null` is
+     * accepted.
+     */
+    legalAddress?: Payabli.LegalAddress | undefined;
     /** The bank accounts and cards attached to the business. */
     paymentMethods?: Payabli.BusinessPaymentMethod[] | undefined;
     /**

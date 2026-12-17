@@ -110,7 +110,7 @@ describe("CheckCaptureClient", () => {
             rearImage: "rearImage",
             checkAmount: 1,
         };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

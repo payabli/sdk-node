@@ -107,10 +107,7 @@ export class PaypointsClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -129,6 +126,10 @@ export class PaypointsClient {
      * Creates a paypoint. New paypoints start in `pending`. Provide exactly
      * one of `businessReference` (an existing business) or `business` (to
      * create the business inline).
+     *
+     * To give the location its own addresses, such as the `physical`
+     * address where it operates, send `addresses`. A location without its
+     * own `physical` address uses the business's legal address.
      *
      * @param {Payabli.CreatePaypointPaypointsRequest} request
      * @param {PaypointsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -156,7 +157,16 @@ export class PaypointsClient {
      *         businessReference: "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
      *         paypointType: "merchant",
      *         doingBusinessAs: "Rose Gardens Downtown",
-     *         timezone: "America/New_York"
+     *         timezone: "America/New_York",
+     *         addresses: [{
+     *                 type: "physical",
+     *                 location: "retail",
+     *                 addressLine1: "88 Greenwich St",
+     *                 cityLocality: "New York",
+     *                 stateProvince: "NY",
+     *                 postalCode: "10006",
+     *                 country: "US"
+     *             }]
      *     })
      *
      * @example
@@ -230,10 +240,7 @@ export class PaypointsClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -307,10 +314,7 @@ export class PaypointsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -402,10 +406,7 @@ export class PaypointsClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(
-                        _response.error.body as Payabli.PayabliErrorBody,
-                        _response.rawResponse,
-                    );
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -424,6 +425,305 @@ export class PaypointsClient {
             _response.rawResponse,
             "PATCH",
             "/v2/paypoints/{paypointReference}",
+        );
+    }
+
+    /**
+     * Returns a location's own addresses and the address Payabli uses for
+     * the location. `locationAddress` is the location's own complete
+     * `physical` address, or else the business's complete legal address.
+     * `locationSource` says which one it is.
+     *
+     * @param {string} paypointReference - The paypoint reference.
+     * @param {PaypointsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Payabli.BadRequestError}
+     * @throws {@link Payabli.UnauthorizedError}
+     * @throws {@link Payabli.NotFoundError}
+     * @throws {@link Payabli.InternalServerError}
+     * @throws {@link errors.PayabliError}
+     * @throws {@link errors.PayabliTimeoutError}
+     *
+     * @example
+     *     await client.paypoints.getPaypointAddresses("019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3")
+     */
+    public getPaypointAddresses(
+        paypointReference: string,
+        requestOptions?: PaypointsClient.RequestOptions,
+    ): core.HttpResponsePromise<Payabli.PaypointAddressSetEnvelope> {
+        return core.HttpResponsePromise.fromPromise(this.__getPaypointAddresses(paypointReference, requestOptions));
+    }
+
+    private async __getPaypointAddresses(
+        paypointReference: string,
+        requestOptions?: PaypointsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Payabli.PaypointAddressSetEnvelope>> {
+        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }] };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
+            endpointMetadata: _metadata,
+        });
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PayabliEnvironment.Sandbox,
+                `v2/paypoints/${core.url.encodePathParam(paypointReference)}/addresses`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            endpointMetadata: _metadata,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Payabli.PaypointAddressSetEnvelope, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.PayabliError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/paypoints/{paypointReference}/addresses",
+        );
+    }
+
+    /**
+     * Replaces all of a location's own addresses with the `addresses` you
+     * send. Send an empty array to remove them all. Sending the same set
+     * again changes nothing.
+     *
+     * A location can have from 0 to 5 addresses, with at most one of each
+     * type, and each address must be complete. A location can't have a
+     * `legal` address, because the legal address belongs to the business.
+     *
+     * Changing the location's `physical` address changes the address
+     * Payabli uses for the location, including on printed checks and for
+     * payouts. If the location's business is deactivated, the request
+     * returns `409`.
+     *
+     * @param {string} paypointReference - The paypoint reference.
+     * @param {Payabli.ReplacePaypointAddressesRequest} request
+     * @param {PaypointsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Payabli.BadRequestError}
+     * @throws {@link Payabli.UnauthorizedError}
+     * @throws {@link Payabli.NotFoundError}
+     * @throws {@link Payabli.ConflictError}
+     * @throws {@link Payabli.InternalServerError}
+     * @throws {@link errors.PayabliError}
+     * @throws {@link errors.PayabliTimeoutError}
+     *
+     * @example
+     *     await client.paypoints.replacePaypointAddresses("019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3", {
+     *         addresses: [{
+     *                 type: "physical",
+     *                 location: "retail",
+     *                 addressLine1: "88 Greenwich St",
+     *                 cityLocality: "New York",
+     *                 stateProvince: "NY",
+     *                 postalCode: "10006",
+     *                 country: "US"
+     *             }, {
+     *                 type: "mailing",
+     *                 addressLine1: "PO Box 1234",
+     *                 cityLocality: "New York",
+     *                 stateProvince: "NY",
+     *                 postalCode: "10008",
+     *                 country: "US"
+     *             }]
+     *     })
+     */
+    public replacePaypointAddresses(
+        paypointReference: string,
+        request: Payabli.ReplacePaypointAddressesRequest,
+        requestOptions?: PaypointsClient.RequestOptions,
+    ): core.HttpResponsePromise<Payabli.PaypointAddressSetEnvelope> {
+        return core.HttpResponsePromise.fromPromise(
+            this.__replacePaypointAddresses(paypointReference, request, requestOptions),
+        );
+    }
+
+    private async __replacePaypointAddresses(
+        paypointReference: string,
+        request: Payabli.ReplacePaypointAddressesRequest,
+        requestOptions?: PaypointsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Payabli.PaypointAddressSetEnvelope>> {
+        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }] };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
+            endpointMetadata: _metadata,
+        });
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PayabliEnvironment.Sandbox,
+                `v2/paypoints/${core.url.encodePathParam(paypointReference)}/addresses`,
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            endpointMetadata: _metadata,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Payabli.PaypointAddressSetEnvelope, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Payabli.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.PayabliError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/v2/paypoints/{paypointReference}/addresses",
+        );
+    }
+
+    /**
+     * Removes all of a location's own addresses. The location then uses the
+     * business's legal address. If the location's business is deactivated,
+     * the request returns `409`.
+     *
+     * @param {string} paypointReference - The paypoint reference.
+     * @param {PaypointsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Payabli.BadRequestError}
+     * @throws {@link Payabli.UnauthorizedError}
+     * @throws {@link Payabli.NotFoundError}
+     * @throws {@link Payabli.ConflictError}
+     * @throws {@link Payabli.InternalServerError}
+     * @throws {@link errors.PayabliError}
+     * @throws {@link errors.PayabliTimeoutError}
+     *
+     * @example
+     *     await client.paypoints.deletePaypointAddresses("019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3")
+     */
+    public deletePaypointAddresses(
+        paypointReference: string,
+        requestOptions?: PaypointsClient.RequestOptions,
+    ): core.HttpResponsePromise<Payabli.PaypointAddressSetEnvelope> {
+        return core.HttpResponsePromise.fromPromise(this.__deletePaypointAddresses(paypointReference, requestOptions));
+    }
+
+    private async __deletePaypointAddresses(
+        paypointReference: string,
+        requestOptions?: PaypointsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Payabli.PaypointAddressSetEnvelope>> {
+        const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }] };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({
+            endpointMetadata: _metadata,
+        });
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PayabliEnvironment.Sandbox,
+                `v2/paypoints/${core.url.encodePathParam(paypointReference)}/addresses`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            endpointMetadata: _metadata,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Payabli.PaypointAddressSetEnvelope, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Payabli.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.PayabliError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/v2/paypoints/{paypointReference}/addresses",
         );
     }
 }

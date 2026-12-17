@@ -72,6 +72,8 @@ export * from "./people/client/requests/index.js";
 export * as people from "./people/index.js";
 export * from "./query/client/requests/index.js";
 export * as query from "./query/index.js";
+export * from "./session/client/requests/index.js";
+export * as session from "./session/index.js";
 export * from "./statistic/client/requests/index.js";
 export * as statistic from "./statistic/index.js";
 export * from "./subscription/client/requests/index.js";

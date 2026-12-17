@@ -71,7 +71,7 @@ describe("FundingClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { amount: 1.1, entrypoint: "entrypoint", accountId: "accountId" };
-        const rawResponseBody = { isSuccess: true, responseText: "responseText" };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

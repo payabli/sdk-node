@@ -40,8 +40,8 @@ export interface BusinessDetailResponse {
     emails?: (string[] | null) | undefined;
     /** The seasons the business operates in. Values are case-insensitive on input and returned capitalized. */
     operatingSeasons?: (BusinessDetailResponse.OperatingSeasons.Item[] | null) | undefined;
-    /** The business's addresses. */
-    addressDetails?: (Payabli.BusinessAddress[] | null) | undefined;
+    /** The business's legal address. `null` when the business doesn't have one. */
+    legalAddress?: (Payabli.BusinessAddressResponse | null) | undefined;
     /** The bank accounts and cards attached to the business. */
     paymentMethods?: (Payabli.BusinessPaymentMethod[] | null) | undefined;
     /**
