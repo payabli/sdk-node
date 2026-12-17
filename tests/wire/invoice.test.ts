@@ -132,7 +132,7 @@ describe("InvoiceClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -254,7 +254,7 @@ describe("InvoiceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -404,7 +404,7 @@ describe("InvoiceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -602,7 +602,7 @@ describe("InvoiceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/Invoice/1").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -740,7 +740,7 @@ describe("InvoiceClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -863,7 +863,7 @@ describe("InvoiceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().delete("/Invoice/1").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -964,7 +964,7 @@ describe("InvoiceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1160,7 +1160,7 @@ describe("InvoiceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1348,7 +1348,7 @@ describe("InvoiceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1464,7 +1464,7 @@ describe("InvoiceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/Invoice/send/1").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -1601,7 +1601,7 @@ describe("InvoiceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

@@ -108,7 +108,7 @@ describe("CaseManagementClient", () => {
             bankAccountFunction: "Deposits",
             services: {},
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -353,7 +353,7 @@ describe("CaseManagementClient", () => {
             services: {},
             default: true,
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -585,7 +585,7 @@ describe("CaseManagementClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v2/cases/uuid").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -752,7 +752,7 @@ describe("CaseManagementClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -847,7 +847,7 @@ describe("CaseManagementClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -996,7 +996,7 @@ describe("CaseManagementClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { content: "content" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1127,7 +1127,7 @@ describe("CaseManagementClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1347,7 +1347,7 @@ describe("CaseManagementClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { trigger: "Submit", reason: "reason" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1607,7 +1607,7 @@ describe("CaseManagementClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { assigneeId: 1000000 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1776,7 +1776,7 @@ describe("CaseManagementClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1892,7 +1892,7 @@ describe("CaseManagementClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

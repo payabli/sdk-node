@@ -180,7 +180,7 @@ describe("NotificationClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { frequency: "one-time", method: "email", ownerType: 1, target: "target" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -317,7 +317,7 @@ describe("NotificationClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/Notification/nId").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -494,7 +494,7 @@ describe("NotificationClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { frequency: "one-time", method: "email", ownerType: 1, target: "target" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -631,7 +631,7 @@ describe("NotificationClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

@@ -44,7 +44,7 @@ describe("DeviceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -185,7 +185,7 @@ describe("DeviceClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { deviceStatus: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -352,7 +352,7 @@ describe("DeviceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -502,7 +502,7 @@ describe("DeviceClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

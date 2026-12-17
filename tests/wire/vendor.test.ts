@@ -155,7 +155,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -419,7 +419,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -529,7 +529,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().delete("/Vendor/1").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -870,7 +870,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { vendorId: 1000000 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1029,7 +1029,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { vendorId: 1000000 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1232,7 +1232,7 @@ describe("VendorClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

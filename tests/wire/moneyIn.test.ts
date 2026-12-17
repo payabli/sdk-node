@@ -104,7 +104,7 @@ describe("MoneyInClient", () => {
             paymentDetails: { totalAmount: 1.1 },
             paymentMethod: { cardexp: "alpha", cardnumber: "cardnumber", method: "card" },
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -275,7 +275,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -420,7 +420,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { paymentDetails: { totalAmount: 1.1 } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -691,7 +691,7 @@ describe("MoneyInClient", () => {
             paymentDetails: { totalAmount: 1.1 },
             paymentMethod: { method: "ach" },
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1138,7 +1138,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1456,7 +1456,7 @@ describe("MoneyInClient", () => {
             paymentDetails: { totalAmount: 1.1 },
             paymentMethod: { cardexp: "alpha", cardnumber: "cardnumber", method: "card" },
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1628,7 +1628,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1762,7 +1762,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1898,7 +1898,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2032,7 +2032,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2153,7 +2153,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2333,7 +2333,7 @@ describe("MoneyInClient", () => {
                 cardHolder: "cardHolder",
             },
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2516,7 +2516,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4313,7 +4313,7 @@ describe("MoneyInClient", () => {
             paymentDetails: { totalAmount: 1.1 },
             paymentMethod: { cardexp: "alpha", cardnumber: "cardnumber", method: "card" },
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -4716,7 +4716,7 @@ describe("MoneyInClient", () => {
             paymentDetails: { totalAmount: 1.1 },
             paymentMethod: { cardexp: "alpha", cardnumber: "cardnumber", method: "card" },
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -5307,7 +5307,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { paymentDetails: { totalAmount: 1.1 } };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -5903,7 +5903,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -6703,7 +6703,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -7020,7 +7020,7 @@ describe("MoneyInClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

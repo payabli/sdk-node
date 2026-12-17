@@ -135,7 +135,7 @@ describe("GhostCardClient", () => {
             dailyAmountLimit: 1.1,
             transactionAmountLimit: 1,
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -317,7 +317,7 @@ describe("GhostCardClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -566,7 +566,7 @@ describe("GhostCardClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { cardToken: "cardToken" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

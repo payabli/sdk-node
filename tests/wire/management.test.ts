@@ -98,7 +98,7 @@ describe("ManagementClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { routingNumber: "routingNumber", accountNumber: "accountNumber" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

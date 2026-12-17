@@ -2,9 +2,12 @@
 
 import type * as core from "../../core/index.js";
 import * as errors from "../../errors/index.js";
+import type * as Payabli from "../index.js";
 
 export class UnauthorizedError extends errors.PayabliError {
-    constructor(body?: unknown, rawResponse?: core.RawResponse) {
+    public declare readonly body: Payabli.UnauthorizedErrorBody;
+
+    constructor(body: Payabli.UnauthorizedErrorBody, rawResponse?: core.RawResponse) {
         super({
             message: "UnauthorizedError",
             statusCode: 401,

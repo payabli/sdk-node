@@ -128,7 +128,7 @@ describe("PaypointsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v2/paypoints").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -400,7 +400,7 @@ describe("PaypointsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { businessReference: "businessReference", doingBusinessAs: "doingBusinessAs" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -503,7 +503,7 @@ describe("PaypointsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -635,7 +635,7 @@ describe("PaypointsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -789,7 +789,7 @@ describe("PaypointsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1048,7 +1048,7 @@ describe("PaypointsClient", () => {
                 },
             ],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1351,7 +1351,7 @@ describe("PaypointsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

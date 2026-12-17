@@ -137,7 +137,7 @@ describe("DeviceOrderClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -225,7 +225,7 @@ describe("DeviceOrderClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -503,7 +503,7 @@ describe("DeviceOrderClient", () => {
             contactEmail: "contactEmail",
             termsAccepted: true,
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -734,7 +734,7 @@ describe("DeviceOrderClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -962,7 +962,7 @@ describe("DeviceOrderClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { storedMethodId: "x" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1226,7 +1226,7 @@ describe("DeviceOrderClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

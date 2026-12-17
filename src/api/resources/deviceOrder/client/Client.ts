@@ -163,7 +163,10 @@ export class DeviceOrderClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.UnauthorizedErrorBody,
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -239,7 +242,10 @@ export class DeviceOrderClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.UnauthorizedErrorBody,
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -358,7 +364,10 @@ export class DeviceOrderClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.UnauthorizedErrorBody,
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new Payabli.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -439,7 +448,10 @@ export class DeviceOrderClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.UnauthorizedErrorBody,
+                        _response.rawResponse,
+                    );
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -538,7 +550,10 @@ export class DeviceOrderClient {
                 case 400:
                     throw new Payabli.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.UnauthorizedErrorBody,
+                        _response.rawResponse,
+                    );
                 case 402:
                     throw new Payabli.PaymentRequiredError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
@@ -639,7 +654,10 @@ export class DeviceOrderClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new Payabli.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new Payabli.UnauthorizedError(
+                        _response.error.body as Payabli.UnauthorizedErrorBody,
+                        _response.rawResponse,
+                    );
                 case 404:
                     throw new Payabli.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:

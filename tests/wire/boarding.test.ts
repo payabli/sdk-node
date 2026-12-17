@@ -554,7 +554,6 @@ describe("BoardingClient", () => {
                     allowVCard: true,
                     processing_region: "US",
                     processor: "tsys",
-                    issuerNetworkSettingsId: "12345678901234",
                 },
             },
             annualRevenue: 750000,
@@ -708,7 +707,6 @@ describe("BoardingClient", () => {
                     allowVCard: true,
                     processing_region: "US",
                     processor: "tsys",
-                    issuerNetworkSettingsId: "12345678901234",
                 },
             },
             annualRevenue: 750000,
@@ -1235,7 +1233,7 @@ describe("BoardingClient", () => {
             whenProvided: "30 Days or Less",
             whenRefunded: "Exchange Only",
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1418,7 +1416,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1534,7 +1532,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().delete("/Boarding/app/1").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -1859,7 +1857,6 @@ describe("BoardingClient", () => {
                     allowVCard: true,
                     processing_region: "US",
                     processor: "tysys",
-                    issuerNetworkSettingsId: "12345678901234",
                 },
             },
             signer: {
@@ -1926,7 +1923,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/Boarding/read/1").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -2103,7 +2100,6 @@ describe("BoardingClient", () => {
                     allowVCard: true,
                     processing_region: "US",
                     processor: "tysys",
-                    issuerNetworkSettingsId: "12345678901234",
                 },
             },
             signer: {
@@ -2181,7 +2177,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2321,7 +2317,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2458,7 +2454,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2585,7 +2581,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2722,7 +2718,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -2931,7 +2927,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/Query/boarding/1").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -3059,7 +3055,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3206,7 +3202,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { paypointId: 1000000, templateId: 1000000, recipientEmail: "recipientEmail" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -3375,7 +3371,7 @@ describe("BoardingClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

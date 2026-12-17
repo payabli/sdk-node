@@ -13,6 +13,4 @@ export interface OdpSetup {
     processing_region?: Payabli.OdpSetupProcessingRegion | undefined;
     /** Payment processor identifier */
     processor?: string | undefined;
-    /** Reference ID for the program enabled for ODP issuance */
-    issuerNetworkSettingsId?: string | undefined;
 }

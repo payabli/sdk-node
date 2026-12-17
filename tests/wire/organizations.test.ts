@@ -81,7 +81,7 @@ describe("OrganizationsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v2/organizations").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -263,7 +263,7 @@ describe("OrganizationsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { business: { legalName: "legalName" }, doingBusinessAs: "doingBusinessAs" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -429,7 +429,7 @@ describe("OrganizationsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -561,7 +561,7 @@ describe("OrganizationsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

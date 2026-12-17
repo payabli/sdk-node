@@ -84,7 +84,7 @@ describe("LineItemClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { itemCost: 1.1, itemQty: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -221,7 +221,7 @@ describe("LineItemClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/LineItem/1").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -330,7 +330,7 @@ describe("LineItemClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { itemCost: 1.1, itemQty: 1 };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -449,7 +449,7 @@ describe("LineItemClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().delete("/LineItem/1").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -572,7 +572,7 @@ describe("LineItemClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

@@ -184,7 +184,7 @@ describe("SessionClient", () => {
             entryPoint: "entryPoint",
             allowedParentOrigins: ["allowedParentOrigins", "allowedParentOrigins"],
         };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

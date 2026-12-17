@@ -60,7 +60,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server.mockEndpoint().get("/v2/people").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
@@ -374,7 +374,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { firstName: "x", lastName: "x" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -492,7 +492,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -624,7 +624,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -761,7 +761,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -919,7 +919,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { key: "value" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -1092,7 +1092,7 @@ describe("PeopleClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { key: "value" };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()

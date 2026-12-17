@@ -172,7 +172,7 @@ describe("PayoutSubscriptionClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { entryPoint: "entryPoint", paymentMethod: { method: "method" }, vendorData: {} };
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -459,7 +459,7 @@ describe("PayoutSubscriptionClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -650,7 +650,7 @@ describe("PayoutSubscriptionClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
@@ -772,7 +772,7 @@ describe("PayoutSubscriptionClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {};
 
         server
             .mockEndpoint()
