@@ -58,7 +58,7 @@ Instantiate and use the client with the following:
 ```typescript
 import { PayabliClient } from "@payabli/sdk-node";
 
-const client = new PayabliClient({ clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET", apiKey: "YOUR_API_KEY" });
+const client = new PayabliClient({ bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" } });
 await client.moneyIn.getpaidv2({
     customerData: {
         customerId: 4440
@@ -101,8 +101,10 @@ Use this when you want the SDK to automatically handle OAuth token retrieval and
 import { PayabliClient } from "@payabli/sdk-node";
 
 const client = new PayabliClient({
-    clientId: "YOUR_CLIENT_ID",
-    clientSecret: "YOUR_CLIENT_SECRET",
+    bearerAuth: {
+        clientId: "YOUR_CLIENT_ID",
+        clientSecret: "YOUR_CLIENT_SECRET",
+    },
     ...
 });
 ```
@@ -115,7 +117,9 @@ Use this when you already have a valid bearer token and want to skip the OAuth f
 import { PayabliClient } from "@payabli/sdk-node";
 
 const client = new PayabliClient({
-    token: "my-pre-generated-bearer-token",
+    bearerAuth: {
+        token: "my-pre-generated-bearer-token",
+    },
     ...
 });
 ```
@@ -162,7 +166,7 @@ import { createReadStream } from "fs";
 import * as fs from "fs";
 import { PayabliClient } from "@payabli/sdk-node";
 
-const client = new PayabliClient({ clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET", apiKey: "YOUR_API_KEY" });
+const client = new PayabliClient({ bearerAuth: { clientId: "YOUR_CLIENT_ID", clientSecret: "YOUR_CLIENT_SECRET" } });
 await client.import.importBills("8cfec329267", {
     file: fs.createReadStream("/path/to/your/file")
 });

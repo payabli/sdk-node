@@ -4,3 +4,4 @@ CONTRIBUTING.md
 
 tests/wire/bill.test.ts
 tests/wire/moneyOut.test.ts
+README.md
